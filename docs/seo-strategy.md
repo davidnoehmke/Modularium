@@ -1,0 +1,4 @@
+# SEO strategy
+Primary: individuelle B2B-Software, KI-Automatisierung Mittelstand.
+Future landing pages: KI-gestützte Dokumentenverarbeitung für Unternehmen; ERP Datenintegration für den Mittelstand; White-Label Produktkonfigurator für Fachhandel; automatisiertes Deckungsbeitragsreporting; langfristige IT-Betreuung für Unternehmen; Sensorintegration für Gewächshäuser.
+Validate search demand and intent before expanding. No keyword stuffing or invented references. Before launch: legal pages, verified contact, production deployment, mobile/accessibility tests, Search Console, sitemap submission. No unconfirmed partnerships or certifications.
