@@ -1,0 +1,11 @@
+# Legal release gates
+- Verify DDG provider details, registration and identifiers if assigned.
+- Verify actual Vercel and email processing, retention, recipients, DPA and international transfers; complete GDPR Art. 13 notice before publication.
+- Confirm VSBG employee count, participation and any mandatory scheme; add applicable statement.
+- Determine BFSG applicability and microenterprise exemption; if applicable implement accessibility and required information.
+- Before consumer contracts: product-specific withdrawal notices and model form, electronic withdrawal function where required, order button, durable confirmation, subscription cancellation button where applicable, pricing and delivery information.
+- Digital products: statutory updates, conformity, remedies; hardware: product safety, shipping, returns and applicable registration obligations.
+- Before SaaS/AI: DPA, subprocessors, TOMs, licensing, SLA, AI transparency and applicable AI Act obligations.
+- No claims of compliance or certification without evidence. No obsolete EU ODR link.
+- Founder photo optional, not required for legal pages; confirm publication rights and intended placement.
+- Legal counsel review and browser QA before merge.
