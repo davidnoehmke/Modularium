@@ -55,6 +55,10 @@
     @media(max-width:780px){.hero,.demo-grid,.license-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.head{min-height:65px}.hero-card{max-width:38rem}}
     @media(max-width:520px){.module-grid,.fields{grid-template-columns:1fr}.head{flex-wrap:wrap;padding-block:.62rem;gap:.28rem .7rem}.head nav{gap:.65rem}.head nav a{font-size:.9rem}.brand{font-size:1.23rem}.brand svg{width:27px;height:27px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .featured-offer{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:1.25rem;margin-top:1.35rem;border:1px solid #6fa893;background:linear-gradient(120deg,#f9fdf8,#eef8ef)}
+    .featured-offer h3{margin:.35rem 0 .45rem}.offer-terms{display:flex;gap:.45rem;flex-wrap:wrap;list-style:none;padding:0;margin:.82rem 0 0}.offer-terms li{color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;padding:.18rem .55rem;font-size:.85rem}
+    .offer-price{display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;color:var(--ink)}.offer-price strong{font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.05em}.offer-price span{font-size:.86rem}.offer-next .btn{width:auto}.offer-next a:not(.btn){font-weight:730}
+    @media(max-width:680px){.featured-offer{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -149,10 +153,22 @@
       <section class="section wrap" id="kontakt" aria-labelledby="kontakt-title">
         <p class="eyebrow">Lizenz &amp; Einstieg</p>
         <h2 id="kontakt-title">B2B-Pilotlizenz auswählen</h2>
-        <p class="intro">Starten Sie mit einem Modul. Einrichtung, Leistungsumfang und Preis werden vor dem Kauf geklärt.</p>
+        <p class="intro">Wählen Sie die Room-Studio-Pilotlizenz zum Festpreis. Für die anderen Module erhalten Sie ein individuelles Angebot.</p>
+        <article class="license-box featured-offer" id="room-studio-pilot" aria-labelledby="room-studio-pilot-title">
+          <div>
+            <p class="eyebrow">Erstes Festpreis-Angebot · Nur für Unternehmen</p>
+            <h3 id="room-studio-pilot-title">LEAF Room Studio · Pilotlizenz</h3>
+            <p class="note">Raumplanung mit bis zu 20 Artikeln aus Ihrem Sortiment testen. Die genaue Einbindung stimmen wir vor dem Start ab.</p>
+            <ul class="offer-terms"><li>30 Tage</li><li>Bis zu 20 Artikel</li><li>Keine automatische Verlängerung</li></ul>
+          </div>
+          <div class="offer-next">
+            <p class="offer-price"><strong>299 €</strong><span>netto · einmalig</span></p>
+            <div class="actions"><a class="btn" href="#license-request" data-module="raum">Pilot anfragen</a><a href="https://leaferservice.com/collections/interieur-solutions#InterieurRoomBuilderHeading">Room Studio live testen <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
         <div class="license-grid">
           <div><h3>Was wir vor dem Start klären</h3><ul class="license-meta"><li><b>Modul:</b> Welchen Anwendungsfall soll es lösen?</li><li><b>Sortiment:</b> Welche Produktgruppe und Regeln sind relevant?</li><li><b>Einbindung:</b> Wie sollen Ihre Kunden das Ergebnis nutzen?</li></ul></div>
-          <div class="license-box">
+          <div class="license-box" id="license-request">
             <span class="tag">Für Unternehmen</span>
             <h3>Ihr gewähltes Modul</h3>
             <div class="license-options"><label for="license-module">Modul<select id="license-module"><option value="">Ich möchte beraten werden</option><option value="substrat">Substrat-Konfigurator</option><option value="licht">Pflanzenlicht-Finder</option><option value="raum">LEAF Room Studio</option><option value="anzucht">Anzuchtkalender</option></select></label></div>
@@ -201,7 +217,8 @@
       const mail = document.getElementById('license-mail');
       const sync = () => {
         const name = field.value ? field.selectedOptions[0].textContent : 'Noch offen';
-        const text = ['Guten Tag,','','ich interessiere mich für eine Modularium White-Label-Pilotlizenz.','Gewähltes Modul: ' + name,'Unternehmen und Website: ','Produktgruppe oder Beispielprodukt: ','Gewünschtes Ergebnis: ','','Viele Grüße'].join('\r\n');
+        const offer = field.value === 'raum' ? 'Angebot: Room Studio · 299 € netto einmalig · 30 Tage · bis zu 20 Artikel · keine automatische Verlängerung' : null;
+        const text = ['Guten Tag,','','ich interessiere mich für eine Modularium White-Label-Pilotlizenz.','Gewähltes Modul: ' + name,offer,'Unternehmen und Website: ','Produktgruppe oder Beispielprodukt: ','Gewünschtes Ergebnis: ','','Viele Grüße'].filter(line => line !== null).join('\r\n');
         mail.href = 'mailto:david.noehmke@googlemail.com?subject=' + encodeURIComponent('Modularium | White-Label-Pilot anfragen') + '&body=' + encodeURIComponent(text);
       };
       field.addEventListener('change', sync);
