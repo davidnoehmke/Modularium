@@ -3,87 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>White-Label-Produktkonfigurator lizenzieren | Modularium</title>
-  <meta name="description" content="Produktkonfigurator unter Ihrer Marke für Fachhandel und Hersteller. Substrat-Demo testen und einen B2B-Pilot mit Ihrem Sortiment anfragen.">
+  <title>White-Label-Module lizenzieren | Modularium</title>
+  <meta name="description" content="White-Label-Konfiguratoren für Hersteller und Fachhandel. Vier Module live testen und mit einer B2B-Pilotlizenz starten.">
   <link rel="canonical" href="https://www.modularium.io/solutions/white-label/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#102925">
   <meta property="og:type" content="website">
   <meta property="og:title" content="White-Label-Produktkonfigurator | Modularium">
   <meta property="og:description" content="Ihre Produkte, Ihre Regeln, Ihre Marke. Demo ansehen und B2B-Pilot anfragen.">
   <meta property="og:url" content="https://www.modularium.io/solutions/white-label/">
   <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#111d2e;--ink:#edf3ff;--muted:#bac8db;--line:#354860;--mint:#75e6cb}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
-    a{color:var(--mint);text-underline-offset:.23em}
-    :focus-visible{outline:3px solid var(--mint);outline-offset:4px}
-    .wrap{width:min(1120px,90%);margin-inline:auto}
-    .skip{position:absolute;left:1rem;top:1rem;z-index:10;background:var(--mint);color:var(--bg);padding:.5rem .85rem;transform:translateY(-200%)}
-    .skip:focus{transform:none}
-    header{position:sticky;top:0;z-index:5;background:#0b1220f5;border-bottom:1px solid var(--line)}
-    .head{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.25rem;min-height:72px}
-    .brand{display:flex;align-items:center;gap:.55rem;color:var(--ink);font-size:1.35rem;font-weight:800;text-decoration:none;letter-spacing:-.045em}
-    .brand svg{width:32px;height:32px;flex:none}
-    .head nav,.legal{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
-    .head nav a{color:var(--ink);font-weight:650;text-decoration:none;padding:.5rem 0}
-    .head nav a:hover{color:var(--mint);text-decoration:underline}
-    .head nav a:last-child{color:var(--mint)}
-    .hero{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(1.5rem,5vw,4.1rem);align-items:center;padding-block:clamp(3rem,8vw,6rem)}
-    h1,h2,h3,p{margin:0}
-    h1,h2,h3{line-height:1.14;letter-spacing:-.027em}
-    h1{font-size:clamp(2.2rem,5vw,4.1rem);margin:.45rem 0 1rem;max-width:18ch;letter-spacing:-.052em}
-    h2{font-size:clamp(1.65rem,3.4vw,2.65rem);margin:.25rem 0 .8rem}
-    h3{font-size:1.2rem}
-    p,li{color:var(--muted)}
-    .eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mint);font-weight:800}
-    .lead{font-size:clamp(1.05rem,2vw,1.2rem);max-width:53ch}
-    .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}
-    .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.62rem .95rem;border-radius:.55rem;color:#081923;background:var(--mint);font-weight:780;text-decoration:none}
-    .btn:hover{background:#a0f4e1}
-    .btn.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}
-    .btn.secondary:hover{border-color:var(--mint);color:var(--mint)}
-    .wave{display:block;width:min(100%,350px);height:27px;margin-top:.8rem;opacity:.75}
-    .wave path{fill:none;stroke:var(--mint);stroke-width:1.5;transform-origin:center;animation:sway 5s ease-in-out infinite}
-    @keyframes sway{0%,100%{transform:translateY(-2px) scaleY(.75)}50%{transform:translateY(2px) scaleY(1.2)}}
-    .panel,.tile{border:1px solid var(--line);border-radius:1rem;background:var(--panel);padding:clamp(1rem,3.4vw,1.7rem);min-width:0}
-    .hero .panel{background:radial-gradient(ellipse at top right,#17453f,var(--panel) 64%)}
-    .hero .panel h2{font-size:1.45rem;margin:.48rem 0 .65rem}
-    .flow{list-style:none;padding:0;margin:.85rem 0 0;display:grid;gap:.65rem}
-    .flow li{padding:.6rem .75rem;border:1px solid var(--line);background:#101f31;border-radius:.5rem}
-    .flow b{color:var(--mint);margin-right:.45rem}
-    .section{padding-block:clamp(2.7rem,5.5vw,4.5rem);border-top:1px solid var(--line)}
-    [id]{scroll-margin-top:6rem}
-    .intro{max-width:70ch}
-    .demo-grid,.cards{display:grid;gap:1rem;margin-top:1.2rem}
-    .demo-grid{grid-template-columns:1.1fr 1fr}
-    .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .tile h3{margin:.35rem 0 .65rem}
-    .demo-title{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
-    .tag{padding:.18rem .5rem;border:1px solid var(--line);border-radius:2rem;color:var(--muted);font-size:.8rem}
-    .fields{display:grid;grid-template-columns:1.5fr 1fr;gap:.7rem;margin-block:1rem}
-    label{display:grid;gap:.3rem;font-weight:650;min-width:0}
-    select{width:100%;min-height:44px;border:1px solid #526983;border-radius:.5rem;background:#0d1828;color:var(--ink);font:inherit;padding:.42rem .45rem}
-    .result{padding:.8rem .9rem;border:1px solid var(--line);border-radius:.55rem;background:#0d1828;min-height:6.4rem}
-    .result strong{color:var(--mint)}
-    .result p{margin-top:.3rem}
-    .note{font-size:.87rem;margin-top:.85rem}
-    .reference p{margin-top:.7rem}
-    .pill{font-size:.8rem;color:var(--mint);font-weight:750}
-    .steps{list-style:none;padding:0}
-    details{border-bottom:1px solid var(--line);padding:.88rem 0}
-    details p{margin:.5rem 0 0;max-width:70ch}
-    summary{cursor:pointer;font-weight:750;color:var(--ink)}
-    .contact{margin:1rem 0 clamp(2.5rem,5vw,4.2rem);background:radial-gradient(ellipse at right,#17453f,var(--panel) 58%)}
-    .contact ul{margin:.7rem 0 0;padding-left:1.15rem}
-    footer{border-top:1px solid var(--line);padding-block:1.5rem 2rem}
-    .legal{margin:.45rem 0 .6rem}
-    .legal a{color:var(--muted)}
-    @media(max-width:780px){.hero,.demo-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.head{min-height:65px}}
-    @media(max-width:470px){.head{flex-wrap:wrap;justify-content:flex-start;padding-block:.45rem;gap:.1rem .85rem}.head nav{gap:.8rem}.head nav a{font-size:.9rem}.brand{font-size:1.2rem}.brand svg{width:26px;height:26px}.fields{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave path{animation:none}}
+    :root{color-scheme:light;--surface:#f6f7f2;--white:#fff;--ink:#11201e;--muted:#465854;--line:#cfd9d2;--accent:#116b55;--deep:#102925;--lime:#c0f7a5;--shadow:0 12px 40px #1029250c}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--surface);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+    h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.10;letter-spacing:-.04em}p,li{color:var(--muted)}
+    h1{font-size:clamp(2.6rem,6.1vw,5.55rem);max-width:13ch}h2{font-size:clamp(1.9rem,4vw,3.55rem);margin:.35rem 0 .75rem}h3{font-size:clamp(1.22rem,2.4vw,1.58rem)}a{color:var(--accent);text-underline-offset:.2em}
+    :focus-visible{outline:3px solid #08795e;outline-offset:4px}.wrap{width:min(1160px,91%);margin-inline:auto}
+    .skip{position:absolute;left:1rem;top:1rem;z-index:10;background:var(--lime);padding:.55rem .85rem;transform:translateY(-200%)}.skip:focus{transform:none}
+    header{background:#102925;color:#f8fff8;border-bottom:1px solid #34564c}.head{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:.65rem 1rem}
+    .brand{display:flex;align-items:center;gap:.5rem;font-size:1.45rem;font-weight:840;letter-spacing:-.05em;color:#f8fff8;text-decoration:none}.brand svg{width:32px;height:32px}
+    nav,.actions{display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}.head nav a{color:#f8fff8;text-decoration:none;font-weight:700;padding:.48rem 0}.head nav a:hover{text-decoration:underline}
+    .head nav .nav-cta{padding:.5rem .76rem;background:var(--lime);color:var(--deep);border-radius:.5rem}
+    .hero-shell{background:radial-gradient(ellipse at 82% 18%,#284b3c 0%,transparent 45%),var(--deep);color:#f8fff8}
+    .hero{padding-block:clamp(3rem,7vw,6.6rem);display:grid;grid-template-columns:1.16fr .84fr;gap:clamp(1.6rem,5vw,4.4rem);align-items:center}
+    .eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:850}
+    .hero .eyebrow,.hero-card .tag{color:var(--lime)}.hero h1{margin:.65rem 0 1.15rem}.hero h1 em{font-style:normal;color:var(--lime)}
+    .lead{max-width:51ch;font-size:clamp(1.05rem,2vw,1.24rem)}.hero .lead,.hero .note{color:#d2e3db}
+    .actions{margin-top:1.14rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:46px;padding:.65rem .98rem;border-radius:.58rem;background:var(--deep);color:#fff;font-weight:790;text-decoration:none}
+    .btn:hover{background:#214b40}.btn.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}.btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .hero .btn:not(.secondary){background:var(--lime);color:var(--deep)}.hero .btn.secondary{color:#f8fff8;border-color:#68877c}.hero .btn.secondary:hover{border-color:var(--lime);color:var(--lime)}
+    .hero-card{border:1px solid #5b776a;border-radius:1.2rem;background:#17352f;padding:clamp(1.1rem,3vw,1.85rem)}.hero-card-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+    .hero-card h2{color:#f8fff8;font-size:clamp(1.4rem,3vw,2.04rem);max-width:17ch;margin:.7rem 0 1rem}
+    .flow{list-style:none;padding:0;display:grid;gap:.5rem;margin:0}.flow li{display:grid;grid-template-columns:2.1rem 1fr;align-items:center;gap:.5rem;padding:.56rem .72rem;background:#21453c;border-radius:.5rem;color:#e4f2e9}.flow b{color:var(--lime);font-size:.82rem}
+    .facts{display:flex;gap:.7rem 1.35rem;flex-wrap:wrap;padding:1.05rem 0;margin:0;list-style:none;border-top:1px solid #49665c}.facts li{color:#dbece3;font-weight:650;font-size:.9rem}.facts b{color:var(--lime)}
+    .section{padding-block:clamp(2.9rem,6vw,5.35rem);border-bottom:1px solid var(--line)}[id]{scroll-margin-top:1rem}.intro{max-width:67ch}
+    .module-grid,.demo-grid,.steps,.license-grid{display:grid;gap:.9rem;margin-top:1.3rem}.module-grid,.demo-grid,.license-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile,.panel,.license-box{background:var(--white);border:1px solid var(--line);border-radius:.9rem;padding:clamp(1.05rem,3vw,1.75rem);min-width:0;box-shadow:var(--shadow)}
+    .tile{display:flex;flex-direction:column;align-items:flex-start}.tile h3,.panel h3{margin:.36rem 0 .55rem}.tile p:not(.eyebrow){max-width:40ch}
+    .module-icon{width:2.5rem;height:2.5rem;display:grid;place-items:center;background:#e4f2e8;color:var(--accent);border-radius:.62rem;margin-bottom:.75rem}
+    .module-icon svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .tile .actions{margin-top:auto;padding-top:1rem}.tile .actions a:not(.btn){font-weight:750}.tag{border:1px solid currentColor;border-radius:2rem;font-size:.76rem;padding:.15rem .5rem;white-space:nowrap}
+    .demo-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}.fields{display:grid;grid-template-columns:1.5fr 1fr;gap:.65rem;margin-block:.85rem}
+    label{display:grid;gap:.34rem;color:var(--ink);font-weight:720;min-width:0}select{font:inherit;color:var(--ink);width:100%;min-height:46px;background:#fcfdfb;border:1px solid #8da49a;border-radius:.55rem;padding:.46rem .58rem}
+    .result{padding:.85rem;border:1px solid var(--line);border-radius:.6rem;background:#edf5ee;min-height:5rem}.result strong{color:var(--accent)}
+    .note{font-size:.88rem;margin-top:.72rem}.reference p:not(.eyebrow){margin-top:.7rem}
+    .steps{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0}.steps li p{margin-top:.55rem}.steps .eyebrow{margin-top:0}
+    .license-shell{background:#e8f1e8;border-block:1px solid var(--line)}.license-box{background:var(--white)}.license-box .tag{display:inline-block;color:var(--accent);margin-bottom:.55rem}
+    .license-box .license-options{margin-top:.82rem}.license-box .btn{width:100%}.license-box .actions{align-items:flex-start}
+    .license-meta{list-style:none;padding:0;margin:.9rem 0 0}.license-meta li{padding:.48rem 0;border-bottom:1px solid var(--line)}.license-meta b{color:var(--ink)}
+    details{padding:.82rem 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:760}details p{margin:.5rem 0 0;max-width:70ch}
+    footer{padding:1.6rem 0 2.1rem;border-top:1px solid var(--line)}.legal{margin:.5rem 0}.legal a{color:var(--muted)}
+    @media(max-width:780px){.hero,.demo-grid,.license-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.head{min-height:65px}.hero-card{max-width:38rem}}
+    @media(max-width:520px){.module-grid,.fields{grid-template-columns:1fr}.head{flex-wrap:wrap;padding-block:.62rem;gap:.28rem .7rem}.head nav{gap:.65rem}.head nav a{font-size:.9rem}.brand{font-size:1.23rem}.brand svg{width:27px;height:27px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -91,32 +62,58 @@
   <header>
     <div class="head wrap">
       <a class="brand" href="/" aria-label="Modularium Startseite"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#75e6cb" d="M5 48V15L17 7L30 18L43 7L55 15V48L43 41V24L30 35L17 24V41Z"/><path fill="#20a9a2" d="M30 18L43 7L55 15L30 35Z"/></svg>Modularium</a>
-      <nav aria-label="Hauptnavigation"><a href="#demo">Demo</a><a href="#module">Module</a><a href="#pilot">Pilot</a><a href="#kontakt">Kontakt</a></nav>
+      <nav aria-label="Hauptnavigation"><a href="#module">Module</a><a href="#demo">Demo</a><a class="nav-cta" href="#kontakt">Lizenz wählen <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="angebot">
-      <div>
-        <p class="eyebrow">B2B · White-Label-Lizenz</p>
-        <h1 id="angebot">Ein Produktkonfigurator unter Ihrer Marke.</h1>
-        <p class="lead">Führen Sie Ihre Kunden von der ersten Auswahl zur passenden Variante, Mischung oder Stückliste. Für Hersteller, Fachhändler und Onlineshops mit beratungsintensiven Sortimenten.</p>
-        <div class="actions"><a class="btn" href="#kontakt">Pilot anfragen</a><a class="btn secondary" href="#demo">Demo ausprobieren</a></div>
-        <svg class="wave" viewBox="0 0 180 20" aria-hidden="true"><path d="M0 10 Q22 0 45 10 T90 10 T135 10 T180 10"/><path opacity=".45" d="M0 14 Q22 4 45 14 T90 14 T135 14 T180 14"/></svg>
+  <main id="main" tabindex="-1">
+    <div class="hero-shell">
+      <div class="wrap">
+        <section class="hero" aria-labelledby="angebot">
+          <div>
+            <p class="eyebrow">Modularium · White Label für Unternehmen</p>
+            <h1 id="angebot">Ihre Produkte. <em>Ihr Konfigurator.</em></h1>
+            <p class="lead">Machen Sie aus einem beratungsintensiven Sortiment eine klare Auswahl: vom Bedarf zur passenden Variante, Rezeptur oder Stückliste. Unter Ihrer Marke.</p>
+            <div class="actions"><a class="btn" href="#kontakt">Lizenz wählen <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#module">Live-Module ansehen</a></div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-top"><p class="eyebrow">Vom Modul zum Pilot</p><span class="tag">B2B</span></div>
+            <h2>Starten Sie mit einer Produktgruppe.</h2>
+            <ol class="flow"><li><b>01</b>Passendes Modul ausprobieren</li><li><b>02</b>Sortiment und Einsatz klären</li><li><b>03</b>Pilotlizenz buchen und Einführung abstimmen</li></ol>
+          </div>
+        </section>
+        <ul class="facts"><li><b>4</b> öffentliche Live-Beispiele</li><li>Einbindung in bestehende Shops möglich</li><li>Branding und Umfang nach Vereinbarung</li></ul>
       </div>
-      <div class="panel">
-        <p class="eyebrow">Was Ihre Kunden sehen</p>
-        <h2>Von der Auswahl zum Ergebnis</h2>
-        <ol class="flow">
-          <li><b aria-hidden="true">01</b> Bedarf und Optionen wählen</li>
-          <li><b aria-hidden="true">02</b> Passende Kombination berechnen</li>
-          <li><b aria-hidden="true">03</b> Ergebnis prüfen und weiterverwenden</li>
-        </ol>
+    </div>
+    <section class="section wrap" id="module" aria-labelledby="module-title">
+      <p class="eyebrow">Vier Module · Vier Anwendungsfälle</p>
+      <h2 id="module-title">Welches Modul passt zu Ihrem Sortiment?</h2>
+      <p class="intro">Testen Sie die Anwendungen bei LEAFerservice. Wenn ein Modul passt, übernehmen Sie Ihre Auswahl direkt in die Lizenzanfrage.</p>
+      <div class="module-grid">
+        <article class="tile">
+          <span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15h12M8 11h8M10 7h4"/></svg></span>
+          <p class="eyebrow">Produktberatung & Rezeptur</p><h3>Substrat-Konfigurator</h3><p>Von Pflanzenprofil und Bedarf zur passenden Mischung und Menge.</p>
+          <div class="actions"><a class="btn" href="#kontakt" data-module="substrat" aria-label="Lizenz für Substrat-Konfigurator wählen">Lizenz wählen</a><a href="https://leaferservice.com/pages/individuelles-substrat" aria-label="Substrat-Konfigurator live testen">Live testen <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="tile">
+          <span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6a5 5 0 1 1 6 0v1H9z"/></svg></span>
+          <p class="eyebrow">Sortiment & Vorauswahl</p><h3>Pflanzenlicht-Finder</h3><p>Leuchten nach Einsatz, Budget und Leistung vergleichen.</p>
+          <div class="actions"><a class="btn" href="#kontakt" data-module="licht" aria-label="Lizenz für Pflanzenlicht-Finder wählen">Lizenz wählen</a><a href="https://leaferservice.com/pages/pflanzenlicht-konfigurator" aria-label="Pflanzenlicht-Finder live testen">Live testen <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="tile">
+          <span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v9l9 5 9-5V8zM3 8l9 5 9-5m-9 5v9"/></svg></span>
+          <p class="eyebrow">Raumplanung & Ausstattung</p><h3>LEAF Room Studio</h3><p>Pflanzen, Leuchten und Möbel in einem maßstäblichen Raum platzieren.</p>
+          <div class="actions"><a class="btn" href="#kontakt" data-module="raum" aria-label="Lizenz für LEAF Room Studio wählen">Lizenz wählen</a><a href="https://leaferservice.com/collections/interieur-solutions#InterieurRoomBuilderHeading" aria-label="LEAF Room Studio live testen">Live testen <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="tile">
+          <span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5m8-5v5m-8 7h2m4 0h2"/></svg></span>
+          <p class="eyebrow">Kalender & Planung</p><h3>Anzuchtkalender</h3><p>Aussaat und Anzucht nach Kultur und Standort planen.</p>
+          <div class="actions"><a class="btn" href="#kontakt" data-module="anzucht" aria-label="Lizenz für Anzuchtkalender wählen">Lizenz wählen</a><a href="https://leaferservice-grow-calendar.vercel.app/" aria-label="Anzuchtkalender live testen">Live testen <span aria-hidden="true">↗</span></a></div>
+        </article>
       </div>
     </section>
-
-    <section class="section" id="demo" aria-labelledby="demo-title">
-      <p class="eyebrow">01 / Ausprobieren</p>
-      <h2 id="demo-title">So wird aus zwei Angaben eine passende Auswahl.</h2>
+    <section class="section wrap" id="demo" aria-labelledby="demo-title">
+      <p class="eyebrow">Interaktive Demo</p>
+      <h2 id="demo-title">Eine Konfiguration live ausprobieren</h2>
       <p class="intro">Ändern Sie im Substrat-Beispiel das Einsatzprofil und die Menge. Der Konfigurator wendet die hinterlegten Regeln an und zeigt die Mengen pro Komponente.</p>
       <div class="demo-grid">
         <article class="panel">
@@ -140,57 +137,36 @@
         </article>
       </div>
     </section>
-
-    <section class="section" id="module" aria-labelledby="module-title">
-      <p class="eyebrow">Live-Referenzen</p>
-      <h2 id="module-title">Module im Einsatz</h2>
-      <p class="intro">Diese Beispiele zeigen die Module bei LEAFerservice. Sie öffnen die jeweilige Anwendung direkt. Branding und Anbindung für Ihren Shop stimmen wir im Pilot ab.</p>
-      <div class="cards module-grid">
-        <article class="tile"><h3>Substrat-Konfigurator</h3><p>Pflanzenprofil und Menge wählen, passende Rezeptur und Einzelbestandteile sehen.</p><a class="btn secondary" href="https://leaferservice.com/pages/individuelles-substrat">Substrat konfigurieren <span aria-hidden="true">↗</span></a></article>
-        <article class="tile"><h3>Pflanzenlicht-Finder</h3><p>Pflanzenleuchten nach Einsatzzweck, Budget und Leistung vergleichen.</p><a class="btn secondary" href="https://leaferservice.com/pages/pflanzenlicht-konfigurator">Licht-Finder öffnen <span aria-hidden="true">↗</span></a></article>
-        <article class="tile"><h3>LEAF Room Studio</h3><p>Einen Raum vermessen und Pflanzen, Leuchten und Möbel im Setup platzieren.</p><a class="btn secondary" href="https://leaferservice.com/collections/interieur-solutions#InterieurRoomBuilderHeading">Raumplanung öffnen <span aria-hidden="true">↗</span></a></article>
-        <article class="tile"><h3>Anzuchtkalender</h3><p>Aussaat und Anzucht nach Kultur und Standort planen.</p><a class="btn secondary" href="https://leaferservice-grow-calendar.vercel.app/">Anzuchtkalender öffnen <span aria-hidden="true">↗</span></a></article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="einsatz">
-      <p class="eyebrow">02 / Anwendungsfälle</p>
-      <h2 id="einsatz">Wo sich ein Konfigurator lohnt</h2>
-      <p class="intro">Der Einstieg lohnt sich dort, wo Kunden dieselben Fragen stellen und sich die Antworten in klare Regeln übersetzen lassen.</p>
-      <div class="cards">
-        <article class="tile"><span class="pill">Substrate &amp; Gartenbau</span><h3>Mischung und Bedarf</h3><p>Von Kultur und Einsatzbereich zur passenden Rezeptur und Menge.</p></article>
-        <article class="tile"><span class="pill">Bewässerung &amp; Anzucht</span><h3>Passende Sets</h3><p>Fläche, Gefäße oder Stellplätze abfragen und kompatible Komponenten zusammenstellen.</p></article>
-        <article class="tile"><span class="pill">Hersteller &amp; Fachhandel</span><h3>Varianten und Zubehör</h3><p>Erlaubte Kombinationen aus Größe, Material und Zubehör für Shop oder Angebotsanfrage zeigen.</p></article>
-      </div>
-    </section>
-
-    <section class="section" id="pilot" aria-labelledby="pilot-title">
-      <p class="eyebrow">03 / Pilot &amp; Lizenz</p>
-      <h2 id="pilot-title">Mit einer Produktgruppe starten.</h2>
-      <p class="intro">Wir grenzen zuerst einen konkreten Verkaufsfall ab. Markenauftritt, Einbettung und Lizenzumfang stimmen wir auf Ihr Projekt ab.</p>
-      <ol class="cards steps">
-        <li class="tile"><span class="pill">01 / Abgrenzen</span><h3>Sortiment &amp; Ziel</h3><p>Produktgruppe, typische Kundenfrage und gewünschtes Ergebnis festlegen.</p></li>
-        <li class="tile"><span class="pill">02 / Abbilden</span><h3>Daten &amp; Regeln</h3><p>Varianten, Mengen und Ausschlüsse erfassen und mit typischen Fällen prüfen.</p></li>
-        <li class="tile"><span class="pill">03 / Entscheiden</span><h3>Einbindung &amp; Lizenz</h3><p>Vorschau in Ihrem Markenauftritt bewerten. Einbindung, Lizenz und Betreuung im Angebot separat festhalten.</p></li>
+    <section class="section wrap" id="pilot" aria-labelledby="pilot-title">
+      <p class="eyebrow">Ablauf</p><h2 id="pilot-title">So kommt das Modul in Ihren Shop.</h2>
+      <ol class="steps">
+        <li class="tile"><p class="eyebrow">01 · Umfang</p><h3>Mit einem Fall starten</h3><p>Eine Produktgruppe und eine typische Kundenentscheidung auswählen.</p></li>
+        <li class="tile"><p class="eyebrow">02 · Einrichtung</p><h3>Regeln und Marke abstimmen</h3><p>Produktdaten, Darstellung und Übergabe an Ihren Shop oder Vertrieb festlegen.</p></li>
+        <li class="tile"><p class="eyebrow">03 · Nutzung</p><h3>Pilot bewerten</h3><p>Mit echten Anwendungsfällen testen. Die weitere Nutzung wird separat vereinbart.</p></li>
       </ol>
     </section>
-
-    <section class="section" aria-labelledby="fragen">
-      <p class="eyebrow">04 / Häufige Fragen</p>
-      <h2 id="fragen">Vor dem ersten Gespräch</h2>
-      <details><summary>Was bedeutet White Label hier?</summary><p>Der Konfigurator wird für Ihren Markenauftritt gestaltet. Logo, Farben, Texte und gewünschter Einbauort sind Teil der Abstimmung.</p></details>
-      <details><summary>Müssen wir unseren Shop ersetzen?</summary><p>Der Konfigurator ist als Ergänzung gedacht. Ob das Ergebnis an einen Warenkorb, eine Angebotsanfrage oder einen anderen Prozess übergeben wird, hängt von Ihren Schnittstellen und dem vereinbarten Umfang ab.</p></details>
-      <details><summary>Welche Daten brauchen Sie für den Einstieg?</summary><p>Für das Erstgespräch reichen ein Link zu einer Produktgruppe oder ein Beispiel und die Entscheidung, bei der Ihre Kunden Unterstützung brauchen. Produktdaten und Regeln können danach gemeinsam konkretisiert werden.</p></details>
-      <details><summary>Wie werden Lizenz und Kosten vereinbart?</summary><p>Nach der Eingrenzung erhalten Sie ein projektbezogenes Angebot. Einrichtung, Nutzungsumfang und optionale Leistungen wie Integration oder Betreuung werden darin getrennt beschrieben.</p></details>
-    </section>
-
-    <section class="panel contact" id="kontakt" aria-labelledby="kontakt-title">
-      <p class="eyebrow">B2B-Pilot anfragen</p>
-      <h2 id="kontakt-title">Welche Auswahl sollen Ihre Kunden leichter treffen?</h2>
-      <p>Für eine erste Einschätzung reichen drei Angaben:</p>
-      <ul><li>Unternehmen und Website</li><li>Produktgruppe oder Beispielprodukt</li><li>Gewünschtes Ergebnis, etwa eine Variante, Stückliste oder Angebotsanfrage</li></ul>
-      <div class="actions"><a class="btn" href="mailto:david.noehmke@googlemail.com?subject=Modularium%20%7C%20White-Label-Pilot%20anfragen&amp;body=Guten%20Tag%2C%0D%0A%0D%0AUnternehmen%20und%20Website%3A%20%0D%0AProduktgruppe%20oder%20Beispielprodukt%3A%20%0D%0AGew%C3%BCnschtes%20Ergebnis%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe">Pilot per E-Mail anfragen</a></div>
-      <p class="note">Öffnet einen Entwurf in Ihrem E-Mail-Programm. Der Klick sendet noch keine Nachricht.</p>
+    <div class="license-shell">
+      <section class="section wrap" id="kontakt" aria-labelledby="kontakt-title">
+        <p class="eyebrow">Lizenz &amp; Einstieg</p>
+        <h2 id="kontakt-title">B2B-Pilotlizenz auswählen</h2>
+        <p class="intro">Starten Sie mit einem Modul. Einrichtung, Leistungsumfang und Preis werden vor dem Kauf geklärt.</p>
+        <div class="license-grid">
+          <div><h3>Was wir vor dem Start klären</h3><ul class="license-meta"><li><b>Modul:</b> Welchen Anwendungsfall soll es lösen?</li><li><b>Sortiment:</b> Welche Produktgruppe und Regeln sind relevant?</li><li><b>Einbindung:</b> Wie sollen Ihre Kunden das Ergebnis nutzen?</li></ul></div>
+          <div class="license-box">
+            <span class="tag">Für Unternehmen</span>
+            <h3>Ihr gewähltes Modul</h3>
+            <div class="license-options"><label for="license-module">Modul<select id="license-module"><option value="">Ich möchte beraten werden</option><option value="substrat">Substrat-Konfigurator</option><option value="licht">Pflanzenlicht-Finder</option><option value="raum">LEAF Room Studio</option><option value="anzucht">Anzuchtkalender</option></select></label></div>
+            <div class="actions"><a class="btn" id="license-mail" href="mailto:david.noehmke@googlemail.com?subject=Modularium%20%7C%20White-Label-Pilot%20anfragen">Lizenzanfrage per E-Mail</a></div>
+            <p class="note">Der Direktkauf ist noch nicht verfügbar. Der Button öffnet einen E-Mail-Entwurf und löst keine Bestellung aus.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="section wrap" aria-labelledby="fragen">
+      <p class="eyebrow">Häufige Fragen</p><h2 id="fragen">Gut zu wissen</h2>
+      <details><summary>Müssen wir unseren Shop ersetzen?</summary><p>Nein. Der Konfigurator ergänzt Ihren Shop. Die Übergabe an Warenkorb, Angebotsanfrage oder Vertrieb hängt von Ihren Schnittstellen und vom vereinbarten Umfang ab.</p></details>
+      <details><summary>Was bedeutet White Label?</summary><p>Das Modul kann an Ihren Markenauftritt angepasst werden. Gestaltung und Einbau stimmen wir vor dem Start ab.</p></details>
+      <details><summary>Was brauchen Sie für den Einstieg?</summary><p>Ein Beispiel aus Ihrem Sortiment und die Auswahl, die Ihren Kunden leichter fallen soll.</p></details>
     </section>
   </main>
   <footer>
@@ -217,6 +193,22 @@
       profile.addEventListener('change', update);
       volume.addEventListener('change', update);
       update();
+    })();
+  </script>
+  <script>
+    (() => {
+      const field = document.getElementById('license-module');
+      const mail = document.getElementById('license-mail');
+      const sync = () => {
+        const name = field.value ? field.selectedOptions[0].textContent : 'Noch offen';
+        const text = ['Guten Tag,','','ich interessiere mich für eine Modularium White-Label-Pilotlizenz.','Gewähltes Modul: ' + name,'Unternehmen und Website: ','Produktgruppe oder Beispielprodukt: ','Gewünschtes Ergebnis: ','','Viele Grüße'].join('\r\n');
+        mail.href = 'mailto:david.noehmke@googlemail.com?subject=' + encodeURIComponent('Modularium | White-Label-Pilot anfragen') + '&body=' + encodeURIComponent(text);
+      };
+      field.addEventListener('change', sync);
+      document.querySelectorAll('a[data-module]').forEach((link) => {
+        link.addEventListener('click', () => { field.value = link.dataset.module; sync(); field.focus({ preventScroll: true }); });
+      });
+      sync();
     })();
   </script>
 </body>
