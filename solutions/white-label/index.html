@@ -59,6 +59,7 @@
     .demo-grid,.cards{display:grid;gap:1rem;margin-top:1.2rem}
     .demo-grid{grid-template-columns:1.1fr 1fr}
     .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .tile h3{margin:.35rem 0 .65rem}
     .demo-title{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
     .tag{padding:.18rem .5rem;border:1px solid var(--line);border-radius:2rem;color:var(--muted);font-size:.8rem}
@@ -90,7 +91,7 @@
   <header>
     <div class="head wrap">
       <a class="brand" href="/" aria-label="Modularium Startseite"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#75e6cb" d="M5 48V15L17 7L30 18L43 7L55 15V48L43 41V24L30 35L17 24V41Z"/><path fill="#20a9a2" d="M30 18L43 7L55 15L30 35Z"/></svg>Modularium</a>
-      <nav aria-label="Hauptnavigation"><a href="#demo">Demo</a><a href="#pilot">Pilot</a><a href="#kontakt">Kontakt</a></nav>
+      <nav aria-label="Hauptnavigation"><a href="#demo">Demo</a><a href="#module">Module</a><a href="#pilot">Pilot</a><a href="#kontakt">Kontakt</a></nav>
     </div>
   </header>
   <main class="wrap" id="main" tabindex="-1">
@@ -137,6 +138,18 @@
           <p>Im eigenen Shopify-Shop führt der Konfigurator vom Pflanzenprofil und der Menge über die hinterlegte Rezeptur bis zur bestellbaren Produktvariante. Preise und Verfügbarkeit stammen dort aus Shopify.</p>
           <div class="actions"><a class="btn secondary" href="https://leaferservice.com/pages/individuelles-substrat">Shop-Beispiel öffnen <span aria-hidden="true">&nbsp;↗</span></a></div>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="module" aria-labelledby="module-title">
+      <p class="eyebrow">Live-Referenzen</p>
+      <h2 id="module-title">Module im Einsatz</h2>
+      <p class="intro">Diese Beispiele zeigen die Module bei LEAFerservice. Sie öffnen die jeweilige Anwendung direkt. Branding und Anbindung für Ihren Shop stimmen wir im Pilot ab.</p>
+      <div class="cards module-grid">
+        <article class="tile"><h3>Substrat-Konfigurator</h3><p>Pflanzenprofil und Menge wählen, passende Rezeptur und Einzelbestandteile sehen.</p><a class="btn secondary" href="https://leaferservice.com/pages/individuelles-substrat">Substrat konfigurieren <span aria-hidden="true">↗</span></a></article>
+        <article class="tile"><h3>Pflanzenlicht-Finder</h3><p>Pflanzenleuchten nach Einsatzzweck, Budget und Leistung vergleichen.</p><a class="btn secondary" href="https://leaferservice.com/pages/pflanzenlicht-konfigurator">Licht-Finder öffnen <span aria-hidden="true">↗</span></a></article>
+        <article class="tile"><h3>LEAF Room Studio</h3><p>Einen Raum vermessen und Pflanzen, Leuchten und Möbel im Setup platzieren.</p><a class="btn secondary" href="https://leaferservice.com/collections/interieur-solutions#InterieurRoomBuilderHeading">Raumplanung öffnen <span aria-hidden="true">↗</span></a></article>
+        <article class="tile"><h3>Anzuchtkalender</h3><p>Aussaat und Anzucht nach Kultur und Standort planen.</p><a class="btn secondary" href="https://leaferservice-grow-calendar.vercel.app/">Anzuchtkalender öffnen <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
 
