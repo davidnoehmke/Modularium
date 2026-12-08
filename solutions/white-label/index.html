@@ -118,6 +118,7 @@
     .license-shell{background:#e8f1e8;border-block:1px solid var(--line)}.license-box{background:var(--white)}.license-box .tag{display:inline-block;color:var(--accent);margin-bottom:.55rem}
     .license-box .license-options{margin-top:.82rem}.license-box .btn{width:100%}.license-box .actions{align-items:flex-start}
     .license-meta{list-style:none;padding:0;margin:.9rem 0 0}.license-meta li{padding:.48rem 0;border-bottom:1px solid var(--line)}.license-meta b{color:var(--ink)}
+    .request-fallback [hidden]{display:none}.request-fallback{margin-top:.7rem}.request-fallback .btn{width:auto;font:inherit;font-weight:730;cursor:pointer}.request-fallback textarea{display:block;width:100%;margin-top:.45rem;padding:.65rem;resize:vertical;min-height:12rem;border-radius:.5rem;border:1px solid #8da49a;background:#fcfdfb;color:var(--ink);font:inherit}
     details{padding:.82rem 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:760}details p{margin:.5rem 0 0;max-width:70ch}
     footer{padding:1.6rem 0 2.1rem;border-top:1px solid var(--line)}.legal{margin:.5rem 0}.legal a{color:var(--muted)}
     @media(max-width:780px){.hero,.demo-grid,.license-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.head{min-height:65px}.hero-card{max-width:38rem}}
@@ -256,6 +257,21 @@
             <div class="license-options"><label for="license-module">Modul<select id="license-module"><option value="">Ich möchte beraten werden</option><option value="substrat">Substrat-Konfigurator</option><option value="licht">Pflanzenlicht-Finder</option><option value="raum">LEAF Room Studio</option><option value="anzucht">Anzuchtkalender</option></select></label></div>
             <div class="actions"><a class="btn" id="license-mail" href="mailto:david.noehmke@googlemail.com?subject=Modularium%20%7C%20White-Label-Pilot%20anfragen">Lizenzanfrage per E-Mail</a></div>
             <p class="note">Der Direktkauf ist noch nicht verfügbar. Der Button öffnet einen E-Mail-Entwurf und löst keine Bestellung aus.</p>
+            <details class="request-fallback" id="request-fallback">
+              <summary>Kein E-Mail-Programm geöffnet?</summary>
+              <p>Kopieren Sie die Anfrage in Ihr E-Mail-Postfach. Es wird nichts automatisch gesendet.</p>
+              <label for="request-copy-text">Anfragetext einschließlich Empfänger und Betreff</label>
+              <textarea id="request-copy-text" rows="8" readonly>Empfänger: david.noehmke@googlemail.com
+Betreff: Modularium | White-Label-Pilot anfragen
+
+Guten Tag,
+
+ich interessiere mich für eine Modularium White-Label-Pilotlizenz.
+
+Viele Grüße</textarea>
+              <div class="actions"><button type="button" class="btn secondary" id="request-copy-button" hidden>Anfrage kopieren</button></div>
+              <p class="note" role="status" id="request-copy-status"></p>
+            </details>
           </div>
         </div>
       </section>
@@ -299,12 +315,30 @@
     (() => {
       const field = document.getElementById('license-module');
       const mail = document.getElementById('license-mail');
+      const copyText = document.getElementById('request-copy-text');
+      const copyButton = document.getElementById('request-copy-button');
+      const copyStatus = document.getElementById('request-copy-status');
+      const recipient = 'david.noehmke@googlemail.com';
+      const subject = 'Modularium | White-Label-Pilot anfragen';
       const sync = () => {
         const name = field.value ? field.selectedOptions[0].textContent : 'Noch offen';
         const offer = field.value === 'raum' ? 'Angebot: Room Studio · 299 € netto einmalig · 30 Tage · bis zu 20 Artikel · keine automatische Verlängerung' : null;
         const text = ['Guten Tag,','','ich interessiere mich für eine Modularium White-Label-Pilotlizenz.','Gewähltes Modul: ' + name,offer,'Unternehmen und Website: ','Produktgruppe oder Beispielprodukt: ','Gewünschtes Ergebnis: ','','Viele Grüße'].filter(line => line !== null).join('\r\n');
-        mail.href = 'mailto:david.noehmke@googlemail.com?subject=' + encodeURIComponent('Modularium | White-Label-Pilot anfragen') + '&body=' + encodeURIComponent(text);
+        mail.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+        copyText.value = 'Empfänger: ' + recipient + '\nBetreff: ' + subject + '\n\n' + text;
+        copyStatus.textContent = '';
       };
+      copyButton.hidden = false;
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(copyText.value);
+          copyStatus.textContent = 'Anfrage kopiert. Es wurde nichts gesendet.';
+        } catch {
+          copyText.focus();
+          copyText.select();
+          copyStatus.textContent = 'Text markiert. Bitte kopieren Sie ihn in Ihr E-Mail-Postfach.';
+        }
+      });
       field.addEventListener('change', sync);
       document.querySelectorAll('a[data-module]').forEach((link) => {
         link.addEventListener('click', () => { field.value = link.dataset.module; sync(); field.focus({ preventScroll: true }); });
