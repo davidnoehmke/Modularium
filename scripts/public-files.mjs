@@ -1,0 +1,18 @@
+export const publicFiles = [
+  'index.html',
+  'favicon.svg',
+  'robots.txt',
+  'sitemap.xml',
+  'agb/index.html',
+  'company/index.html',
+  'datenschutz/index.html',
+  'impressum/index.html',
+  'rechtliches/index.html',
+  'software/data-harmonizer/index.html',
+  'software/document-intelligence/index.html',
+  'software/margin-intelligence/index.html',
+  'solutions/industrial-agri/index.html',
+  'solutions/white-label/index.html',
+  'solutions/white-label/white-label-konfiguratoren.jpg',
+  'widerruf/index.html',
+];

@@ -1,19 +1,8 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { publicFiles } from './public-files.mjs';
 
 const root = new URL('../', import.meta.url);
-
-function pages(dir) {
-  return readdirSync(new URL(dir, root), { withFileTypes: true })
-    .filter(({ name }) => !name.startsWith('.') && name !== 'node_modules')
-    .flatMap((entry) => {
-      const { name } = entry;
-      const file = join(dir, name);
-      return entry.isDirectory() ? pages(file + '/') : name.endsWith('.html') ? [file] : [];
-    });
-}
-
 const configUrl = new URL('vercel.json', root);
 const config = JSON.parse(readFileSync(configUrl, 'utf8'));
 const matchingHeaders = config.headers.find((rule) => rule.source === '/(.*)')?.headers;
@@ -21,7 +10,7 @@ const csp = matchingHeaders?.find((header) => header.key === 'Content-Security-P
 if (!csp) throw new Error('Missing global Content-Security-Policy header.');
 const allowedScripts = new Set();
 
-for (const file of pages('./')) {
+for (const file of publicFiles.filter((file) => file.endsWith('.html'))) {
   const html = readFileSync(new URL(file, root), 'utf8').replace(/\r\n?/g, '\n');
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     if (/\bsrc\s*=/i.test(attributes)) throw new Error('Review external script policy in ' + file);
