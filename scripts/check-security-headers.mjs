@@ -13,9 +13,11 @@ const allowedScripts = new Set();
 for (const file of publicFiles.filter((file) => file.endsWith('.html'))) {
   const html = readFileSync(new URL(file, root), 'utf8').replace(/\r\n?/g, '\n');
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
-    const src = attributes.match(/\bsrc\s*=\s*"([^"]*)"/i)?.[1];
-    if (src !== undefined) {
-      // Only Vercel's same-origin Speed Insights script may be loaded by URL.
+    if (/\bsrc\s*=/i.test(attributes)) {
+      // Only Vercel's same-origin Speed Insights script may be loaded by URL,
+      // in any quoting style; anything else fails the check.
+      const match = attributes.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i);
+      const src = match ? (match[1] ?? match[2] ?? match[3]) : undefined;
       if (src !== '/_vercel/speed-insights/script.js') throw new Error('Review external script policy in ' + file);
       continue;
     }
