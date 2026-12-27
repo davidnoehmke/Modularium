@@ -1,3 +1,17 @@
+# Suchmaschinen und KI-Assistenten dürfen alle öffentlichen Seiten lesen.
 User-agent: *
 Allow: /
+
+# KI-Suche und Assistenten ausdrücklich zugelassen
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://www.modularium.io/sitemap.xml

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.modularium.io/</loc></url>
-  <url><loc>https://www.modularium.io/solutions/white-label/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.modularium.io/company/</loc></url>
-  <url><loc>https://www.modularium.io/software/data-harmonizer/</loc></url>
-  <url><loc>https://www.modularium.io/software/document-intelligence/</loc></url>
-  <url><loc>https://www.modularium.io/software/margin-intelligence/</loc></url>
-  <url><loc>https://www.modularium.io/solutions/industrial-agri/</loc></url>
+  <url><loc>https://www.modularium.io/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/solutions/white-label/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/software/data-harmonizer/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/software/document-intelligence/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/software/margin-intelligence/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/solutions/industrial-agri/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/company/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/rechtliches/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://www.modularium.io/impressum/</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
