@@ -1,6 +1,7 @@
 export const publicFiles = [
   'index.html',
   'favicon.svg',
+  'og-image.png',
   'robots.txt',
   'sitemap.xml',
   'agb/index.html',
