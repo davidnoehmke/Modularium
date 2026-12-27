@@ -3,6 +3,7 @@
   const id = 'G-CHVKM1HS90';
   const key = 'modularium.analytics-consent.v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
+  const grantCookie = 'modularium_analytics_grant';
   const disabledKey = 'ga-disable-' + id;
   const production = location.protocol === 'https:' &&
     ['www.modularium.io', 'modularium.io'].includes(location.hostname);
@@ -12,29 +13,64 @@
   };
   window[disabledKey] = true;
   let loaded = false;
+  let reloadPending = false;
+  let consentChannel;
+  try { consentChannel = new BroadcastChannel('modularium-analytics-consent'); } catch {}
   let banner, settings, status;
+  // A grant needs two matching records. Removing either record invalidates it,
+  // even when a browser refuses a later write to the other storage mechanism.
+  function readGrantCookie() {
+    try {
+      return document.cookie.split(';').map(x => x.trim())
+        .find(x => x.startsWith(grantCookie + '='))?.slice(grantCookie.length + 1) || null;
+    } catch { return null; }
+  }
+  function removeGrantCookie() {
+    try { document.cookie = grantCookie + '=; Path=/; Max-Age=0; Secure; SameSite=Lax'; } catch {}
+  }
   function readChoice() {
     try {
       const record = JSON.parse(localStorage.getItem(key));
-      return record && ['granted', 'denied'].includes(record.choice) &&
-        Number.isFinite(record.at) && record.at <= Date.now() &&
-        Date.now() - record.at < lifetime ? record.choice : null;
+      if (!record || !['granted', 'denied'].includes(record.choice) ||
+          !Number.isFinite(record.at) || record.at > Date.now() ||
+          Date.now() - record.at >= lifetime) return null;
+      if (record.choice === 'denied') return 'denied';
+      return readGrantCookie() === String(record.at) ? 'granted' : null;
     } catch { return null; }
   }
+  function invalidateGrant() {
+    removeGrantCookie();
+    try { localStorage.removeItem(key); } catch {}
+    return readChoice() !== 'granted';
+  }
   function saveChoice(choice) {
+    // Revoke first, before attempting any fallible persistence.
+    if (choice === 'denied') {
+      window[disabledKey] = true;
+      removeGrantCookie();
+    }
     try {
-      localStorage.setItem(key, JSON.stringify({ choice, at: Date.now() }));
-      return readChoice() === choice;
-    } catch { return false; }
+      const at = Date.now();
+      localStorage.setItem(key, JSON.stringify({ choice, at }));
+      if (choice === 'granted') {
+        document.cookie = grantCookie + '=' + at + '; Path=/; Max-Age=' +
+          (lifetime / 1000) + '; Secure; SameSite=Lax';
+      }
+      if (readChoice() === choice) return true;
+    } catch {}
+    invalidateGrant();
+    return false;
   }
   function clearCookies() {
-    for (const entry of document.cookie.split(';')) {
-      const name = entry.split('=')[0].trim();
-      if (!['_ga', '_ga_CHVKM1HS90'].includes(name)) continue;
-      for (const domain of ['', '; Domain=' + location.hostname, '; Domain=modularium.io']) {
-        document.cookie = name + '=; Path=/; Max-Age=0; Secure; SameSite=Lax' + domain;
+    try {
+      for (const entry of document.cookie.split(';')) {
+        const name = entry.split('=')[0].trim();
+        if (!['_ga', '_ga_CHVKM1HS90'].includes(name)) continue;
+        for (const domain of ['', '; Domain=' + location.hostname, '; Domain=modularium.io']) {
+          document.cookie = name + '=; Path=/; Max-Age=0; Secure; SameSite=Lax' + domain;
+        }
       }
-    }
+    } catch {}
   }
   function start() {
     if (!production || loaded || readChoice() !== 'granted') return;
@@ -73,7 +109,10 @@
     window[disabledKey] = true;
     clearCookies();
     // Discard the loaded Google runtime rather than sending opt-out pings.
-    if (loaded && reload) location.reload();
+    if (loaded && reload && !reloadPending) {
+      reloadPending = true;
+      location.reload();
+    }
   }
   function refresh() {
     const choice = readChoice();
@@ -84,9 +123,13 @@
     if (settings) settings.textContent = 'Datenschutzeinstellungen';
   }
   function select(choice) {
-    if (!saveChoice(choice)) {
+    const saved = saveChoice(choice);
+    try { consentChannel?.postMessage('choice-changed'); } catch {}
+    if (!saved) {
       stop(false);
-      status.textContent = 'Die Auswahl konnte nicht gespeichert werden. Analyse bleibt deaktiviert.';
+      status.textContent = readChoice() === 'granted'
+        ? 'Der Browser blockiert das Entfernen der gespeicherten Zustimmung. Analyse ist hier deaktiviert. Bitte löschen Sie die Website-Daten, bevor Sie die Seite erneut öffnen.'
+        : 'Die Auswahl konnte nicht gespeichert werden. Analyse bleibt deaktiviert.';
       return;
     }
     refresh();
@@ -132,6 +175,7 @@
   window.addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) refresh();
   });
+  if (consentChannel) consentChannel.onmessage = refresh;
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') refresh();

@@ -90,6 +90,20 @@ try {
     assert.equal(tagCalls(calls).length,0); assert.match(await p.locator('.analytics-consent-status').innerText(),/nicht gespeichert/);
     await c.close();
   });
+  for (const alsoBlockRemoval of [false,true]) await test('previous grant and failed rejection write: '+(alsoBlockRemoval?'cookie invalidation fallback':'remove old grant'),async()=>{
+    const {c,page:p,calls}=await context();await p.goto(host);
+    await p.getByRole('button',{name:'Analyse erlauben'}).click();await p.waitForTimeout(300);
+    assert.equal(tagCalls(calls).length,1);assert.equal((await c.cookies()).some(x=>x.name==='modularium_analytics_grant'),true);
+    await p.evaluate(block=>{Object.defineProperty(Storage.prototype,'setItem',{value(){throw new Error('test storage blocked')},configurable:true});if(block)Object.defineProperty(Storage.prototype,'removeItem',{value(){throw new Error('test removal blocked')},configurable:true});},alsoBlockRemoval);
+    await p.getByRole('button',{name:'Datenschutzeinstellungen'}).click();
+    await p.getByRole('button',{name:'Ablehnen',exact:true}).click();
+    assert.equal(await p.evaluate(()=>window['ga-disable-G-CHVKM1HS90']),true);
+    assert.equal((await c.cookies()).some(x=>x.name==='modularium_analytics_grant'),false);
+    assert.equal((await c.cookies()).filter(x=>x.name.startsWith('_ga')).length,0);
+    await p.goto(host+'/solutions/white-label/');await settle(p);
+    assert.equal(tagCalls(calls).length,1); assert.equal(collect(calls).length,1);
+    assert.equal(await p.locator('.analytics-consent').isVisible(),true);await c.close();
+  });
   await test('cross-tab withdrawal stops live tag in the other tab',async()=>{
     const {c,page:p,calls}=await context();await p.goto(host);
     await p.getByRole('button',{name:'Analyse erlauben'}).click();await p.waitForTimeout(300);
