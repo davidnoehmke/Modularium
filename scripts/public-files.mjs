@@ -1,5 +1,7 @@
 export const publicFiles = [
   'index.html',
+  'analytics-consent.js',
+  'analytics-consent.css',
   'llms.txt',
   'favicon.svg',
   'og-image.png',

@@ -1,0 +1,137 @@
+(() => {
+  'use strict';
+  const id = 'G-CHVKM1HS90';
+  const key = 'modularium.analytics-consent.v1';
+  const lifetime = 180 * 24 * 60 * 60 * 1000;
+  const disabledKey = 'ga-disable-' + id;
+  const production = location.protocol === 'https:' &&
+    ['www.modularium.io', 'modularium.io'].includes(location.hostname);
+  const denied = {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  };
+  window[disabledKey] = true;
+  let loaded = false;
+  let banner, settings, status;
+  function readChoice() {
+    try {
+      const record = JSON.parse(localStorage.getItem(key));
+      return record && ['granted', 'denied'].includes(record.choice) &&
+        Number.isFinite(record.at) && record.at <= Date.now() &&
+        Date.now() - record.at < lifetime ? record.choice : null;
+    } catch { return null; }
+  }
+  function saveChoice(choice) {
+    try {
+      localStorage.setItem(key, JSON.stringify({ choice, at: Date.now() }));
+      return readChoice() === choice;
+    } catch { return false; }
+  }
+  function clearCookies() {
+    for (const entry of document.cookie.split(';')) {
+      const name = entry.split('=')[0].trim();
+      if (!['_ga', '_ga_CHVKM1HS90'].includes(name)) continue;
+      for (const domain of ['', '; Domain=' + location.hostname, '; Domain=modularium.io']) {
+        document.cookie = name + '=; Path=/; Max-Age=0; Secure; SameSite=Lax' + domain;
+      }
+    }
+  }
+  function start() {
+    if (!production || loaded || readChoice() !== 'granted') return;
+    loaded = true;
+    window[disabledKey] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', denied);
+    window.gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    const canonicalUrl = location.origin + location.pathname;
+    let referrer = '';
+    try {
+      const ref = new URL(document.referrer);
+      if (['https:', 'http:'].includes(ref.protocol)) referrer = ref.origin + '/';
+    } catch {}
+    window.gtag('config', id, {
+      send_page_view: false, allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: lifetime / 1000, cookie_update: false,
+      page_location: canonicalUrl, page_referrer: referrer
+    });
+    window.gtag('event', 'page_view', {
+      send_to: id, page_location: canonicalUrl, page_referrer: referrer
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.id = 'modularium-google-tag';
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(tag);
+  }
+  function stop(reload = true) {
+    window[disabledKey] = true;
+    clearCookies();
+    // Discard the loaded Google runtime rather than sending opt-out pings.
+    if (loaded && reload) location.reload();
+  }
+  function refresh() {
+    const choice = readChoice();
+    if (choice === 'granted') start();
+    else if (loaded) { stop(); return; }
+    else if (production) clearCookies();
+    if (banner) banner.hidden = choice !== null;
+    if (settings) settings.textContent = 'Datenschutzeinstellungen';
+  }
+  function select(choice) {
+    if (!saveChoice(choice)) {
+      stop(false);
+      status.textContent = 'Die Auswahl konnte nicht gespeichert werden. Analyse bleibt deaktiviert.';
+      return;
+    }
+    refresh();
+    settings.focus();
+  }
+  function control(label, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', action);
+    return button;
+  }
+  banner = document.createElement('section');
+  banner.className = 'analytics-consent';
+  banner.hidden = true;
+  banner.setAttribute('aria-labelledby', 'analytics-consent-heading');
+  const title = document.createElement('h2');
+  title.id = 'analytics-consent-heading';
+  title.textContent = 'Optionale Reichweitenmessung';
+  const explanation = document.createElement('p');
+  explanation.textContent = 'Mit Ihrer Zustimmung messen wir Besuche mit Google Analytics 4, um Modularium zu verbessern. Ohne Zustimmung bleibt die Analyse aus. Die Website ist uneingeschränkt nutzbar. ';
+  const privacy = document.createElement('a');
+  privacy.href = '/datenschutz/';
+  privacy.textContent = 'Datenschutz';
+  explanation.append(privacy);
+  const actions = document.createElement('div');
+  actions.className = 'analytics-consent-actions';
+  const reject = control('Ablehnen', () => select('denied'));
+  const accept = control('Analyse erlauben', () => select('granted'));
+  actions.append(reject, accept);
+  status = document.createElement('p');
+  status.className = 'analytics-consent-status';
+  status.setAttribute('role', 'status');
+  banner.append(title, explanation, actions, status);
+  settings = control('Datenschutzeinstellungen', () => {
+    banner.hidden = false;
+    reject.focus();
+  });
+  settings.className = 'analytics-consent-settings';
+  const footer = document.querySelector('footer');
+  (footer || document.body).append(settings);
+  document.body.append(banner);
+  window.addEventListener('storage', (event) => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refresh();
+  });
+  refresh();
+})();
