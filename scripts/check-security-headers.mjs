@@ -14,11 +14,11 @@ for (const file of publicFiles.filter((file) => file.endsWith('.html'))) {
   const html = readFileSync(new URL(file, root), 'utf8').replace(/\r\n?/g, '\n');
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     if (/\bsrc\s*=/i.test(attributes)) {
-      // Only Vercel's same-origin Speed Insights script may be loaded by URL,
+      // Only the audited same-origin consent loader and Vercel Speed Insights may be loaded by URL,
       // in any quoting style; anything else fails the check.
       const match = attributes.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i);
       const src = match ? (match[1] ?? match[2] ?? match[3]) : undefined;
-      if (src !== '/_vercel/speed-insights/script.js') throw new Error('Review external script policy in ' + file);
+      if (!['/_vercel/speed-insights/script.js', '/analytics-consent.js'].includes(src)) throw new Error('Review external script policy in ' + file);
       continue;
     }
     // Keep embedded SEO structured data unchanged; its hash is harmless in script-src.
@@ -26,14 +26,14 @@ for (const file of publicFiles.filter((file) => file.endsWith('.html'))) {
   }
 }
 
-const expectedScriptSrc = "script-src 'self' " + [...allowedScripts].sort().join(' ');
+const expectedScriptSrc = "script-src 'self' https://www.googletagmanager.com " + [...allowedScripts].sort().join(' ');
 const policy = [
   "default-src 'none'",
   expectedScriptSrc,
   "script-src-attr 'none'",
-  "style-src 'unsafe-inline'",
-  "img-src 'self'",
-  "connect-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com",
+  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
