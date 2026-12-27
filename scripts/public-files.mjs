@@ -1,5 +1,6 @@
 export const publicFiles = [
   'index.html',
+  'llms.txt',
   'favicon.svg',
   'og-image.png',
   'robots.txt',
