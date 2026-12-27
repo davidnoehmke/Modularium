@@ -44,6 +44,8 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', denied);
     window.gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+    window.gtag('set', 'ads_data_redaction', true);
+    window.gtag('set', 'url_passthrough', false);
     window.gtag('js', new Date());
     const canonicalUrl = location.origin + location.pathname;
     let referrer = '';
@@ -55,6 +57,7 @@
       send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_expires: lifetime / 1000, cookie_update: false,
+      cookie_flags: 'SameSite=Lax;Secure',
       page_location: canonicalUrl, page_referrer: referrer
     });
     window.gtag('event', 'page_view', {

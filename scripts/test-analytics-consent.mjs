@@ -65,7 +65,9 @@ try {
     const q=await p.evaluate(()=>window.dataLayer.map(x=>Array.from(x)));
     assert.equal(q[0][0],'consent'); assert.equal(q[0][2].analytics_storage,'denied');
     assert.equal(q[1][2].analytics_storage,'granted');assert.equal(q[1][2].ad_storage,'denied');
-    const config=q.find(x=>x[0]==='config');assert.equal(config[1],'G-CHVKM1HS90');assert.equal(config[2].send_page_view,false);assert.equal(config[2].allow_google_signals,false);
+    const config=q.find(x=>x[0]==='config');assert.equal(config[1],'G-CHVKM1HS90');assert.equal(config[2].send_page_view,false);assert.equal(config[2].allow_google_signals,false);assert.equal(config[2].allow_ad_personalization_signals,false);assert.equal(config[2].cookie_flags,'SameSite=Lax;Secure');
+    assert.ok(q.some(x=>x[0]==='set'&&x[1]==='ads_data_redaction'&&x[2]===true));
+    assert.ok(q.some(x=>x[0]==='set'&&x[1]==='url_passthrough'&&x[2]===false));
     const event=q.filter(x=>x[0]==='event'&&x[1]==='page_view');assert.equal(event.length,1);assert.equal(event[0][2].page_location,host+'/');
     assert.deepEqual(errors,[]); assert.deepEqual(await p.evaluate(()=>window.cspErrors),[]);
     await p.goto(host+'/solutions/white-label/');await p.waitForTimeout(300);
@@ -81,6 +83,23 @@ try {
   await test('expired or invalid storage is denied, preview never sends',async()=>{
     const a=await context();await a.page.addInitScript(()=>localStorage.setItem('modularium.analytics-consent.v1',JSON.stringify({choice:'granted',at:1}))); await a.page.goto(host);await settle(a.page);assert.equal(tagCalls(a.calls).length,0);assert.equal(await a.page.locator('.analytics-consent').isVisible(),true);await a.c.close();
     const b=await context('https://preview.example'); await b.page.goto('https://preview.example');await b.page.getByRole('button',{name:'Analyse erlauben'}).click();await settle(b.page);assert.equal(tagCalls(b.calls).length,0);await b.c.close();
+  });
+  await test('local storage failure is fail-closed',async()=>{
+    const {c,page:p,calls}=await context();await p.addInitScript(()=>{Object.defineProperty(Storage.prototype,'setItem',{value(){throw new Error('test storage blocked')},configurable:true});});
+    await p.goto(host);await p.getByRole('button',{name:'Analyse erlauben'}).click();await settle(p);
+    assert.equal(tagCalls(calls).length,0); assert.match(await p.locator('.analytics-consent-status').innerText(),/nicht gespeichert/);
+    await c.close();
+  });
+  await test('cross-tab withdrawal stops live tag in the other tab',async()=>{
+    const {c,page:p,calls}=await context();await p.goto(host);
+    await p.getByRole('button',{name:'Analyse erlauben'}).click();await p.waitForTimeout(300);
+    const p2=await c.newPage();await p2.goto(host+'/solutions/white-label/');await p2.waitForTimeout(300);
+    assert.equal(tagCalls(calls).length,2);
+    await p2.getByRole('button',{name:'Datenschutzeinstellungen'}).click();
+    await Promise.all([p.waitForNavigation(),p2.waitForNavigation(),p2.getByRole('button',{name:'Ablehnen',exact:true}).click()]);
+    await settle(p);assert.equal(tagCalls(calls).length,2);
+    assert.equal((await c.cookies()).filter(x=>x.name.startsWith('_ga')).length,0);
+    await c.close();
   });
   await test('mobile equal buttons and existing navigation/demo remain usable',async()=>{
     const {c,page:p}=await context(); await p.goto(host);const a=await p.getByRole('button',{name:'Ablehnen',exact:true}).boundingBox();const b=await p.getByRole('button',{name:'Analyse erlauben'}).boundingBox();assert.equal(a.width,b.width);assert.ok(a.height>=44&&b.height>=44);
