@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kundenportal · Modularium</title>
+<meta name="description" content="Verwalten Sie Ihre Modularium-Softwarelizenzen, Teamrechte, Vertragsdaten und Abrechnungen.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f5;color:#102b39;font:1rem/1.5 system-ui,sans-serif}
+header{background:#0b2333;color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}header b{font-size:1.35rem;letter-spacing:-.04em}header b:before{content:'M';background:#75e6cb;color:#102b39;padding:3px 8px;border-radius:7px;margin-right:10px}
+main,footer{width:min(1100px,92%);margin:28px auto}footer{display:flex;flex-wrap:wrap;gap:18px;font-size:.92rem}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0 0 16px}h1{font-size:clamp(2rem,4vw,3rem)}h2{font-size:1.35rem}
+section,article,.card{background:white;border-radius:16px;padding:clamp(18px,3vw,34px);margin-bottom:18px;overflow-wrap:anywhere}
+article{border:1px solid #d6e1e4;padding:18px;margin:12px 0}
+#login{max-width:510px;margin:7vh auto;padding:clamp(24px,4vw,44px);box-shadow:0 14px 36px #071e2b0a}
+small{font-size:.87rem;font-weight:650;color:#106953}label{display:block;font-weight:550;margin:12px 0}
+input,select,button{padding:12px;font:inherit;border:1px solid #b4c6ce;border-radius:8px;max-width:100%;background:white;color:inherit}
+input,select{width:100%;margin-top:5px}input[type=color]{height:50px;padding:4px}button{background:#12384b;color:white;cursor:pointer;border:none;font-weight:600}
+button:hover{background:#126353}button:disabled{opacity:.6;cursor:wait}#signIn{width:100%;margin-top:10px}#logout{color:#102b39;background:#75e6cb}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}nav button{background:transparent;color:#143243}nav button:hover,nav [aria-pressed=true]{background:#12384b;color:white}
+p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywhere}#notice:empty{display:none}
+#identity{border-top:7px solid #187461}code{overflow-wrap:anywhere}summary{cursor:pointer;padding:12px 0}
+:focus-visible{outline:3px solid #d58e16;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><b>Modularium</b><a href="/lizenzen/">Lizenz planen</a><button id="logout" hidden>Abmelden</button></header>
+<main>
+<p id="notice" role="status"></p>
+<section id="login">
+<small>B2B-KUNDENPORTAL</small>
+<h1>Anmelden</h1>
+<p>Verwalten Sie Lizenzen und Zugriffsrechte für Ihr Unternehmen.</p>
+<noscript>Für die Anmeldung ist JavaScript erforderlich.</noscript>
+<form id="signin">
+<label>Geschäftliche E-Mail<input type="email" required autocomplete="username" id="email"></label>
+<label>Passwort<input type="password" required autocomplete="current-password" id="password"></label>
+<button id="signIn" disabled>Anmelden</button>
+</form>
+<p>Zugang oder Passwort benötigen Sie über Ihren Ansprechpartner bei Modularium.</p>
+<a href="mailto:david.noehmke@googlemail.com?subject=Portalzugang">Zugang anfragen</a>
+</section>
+<div id="workspace" hidden>
+<section id="identity"><small id="role"></small><h1 id="brand">Kundenkonto</h1>
+<label>Unternehmen<select id="org"></select></label>
+<details><summary>Mein Konto</summary><p id="uid"></p>
+<label>Neues Passwort<input type="password" id="newPassword" autocomplete="new-password" minlength="14"></label>
+<button id="change">Passwort aktualisieren</button></details>
+</section>
+<nav id="tabs" aria-label="Portalbereiche"></nav>
+<section id="panel"></section>
+</div>
+</main>
+<footer><a href="/">Modularium</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></footer>
+<script>
+'use strict';
+const base='https://uwcqgbzximpatignievp.supabase.co', key='sb_publishable_juZleGYh4t5VHfEdN-H_rQ_uX8FuAq7';
+const el=id=>document.getElementById(id);
+const names={owner:'Inhaber',admin:'Administration',finance:'Finanzen',viewer:'Leserechte',
+ room:'Room Studio',light:'Pflanzenlicht-Finder',substrate:'Substrat-Konfigurator',calendar:'Anzuchtkalender',
+ active:'Aktiv',paused:'Pausiert',revoked:'Widerrufen',remove:'Zugriff entfernen'};
+const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n/100);
+let token='',data=null,epoch=0,timer,tab='Lizenzen',busy=false;
+function node(parent,tag,text){
+ const n=document.createElement(tag); n.textContent=text??'';parent.append(n);return n;
+}
+function reset(){
+ ++epoch;clearTimeout(timer);token='';data=null;tab='Lizenzen';
+ for(const id of ['panel','tabs','org','brand','role','uid','notice'])el(id).replaceChildren();
+ el('identity').style.borderColor='';el('workspace').hidden=el('logout').hidden=true;
+ el('login').hidden=false;el('password').value=el('newPassword').value='';el('email').value='';
+}
+async function request(path,body,method='POST',auth=token){
+ const response=await fetch(base+path,{method,headers:{apikey:key,'Content-Type':'application/json',...(auth?{Authorization:'Bearer '+auth}:{})},
+ body:JSON.stringify(body),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+ if(!response.ok){
+ if(response.status===401 && token && auth===token)reset();
+ throw Error('request');
+ }
+ return response.status===204?null:response.json();
+}
+async function run(action){
+ if(busy)return;
+ busy=true;el('notice').textContent='';el('signIn').disabled=true;el('workspace').inert=true;
+ const start=epoch;
+ try{await action()}catch{
+ if(start===epoch && token){el('panel').replaceChildren();el('tabs').replaceChildren();data=null;el('brand').textContent='Zugriff prüfen';el('role').textContent='';}
+ el('notice').textContent=token?'Aktion fehlgeschlagen. Prüfen Sie Ihre Rechte und Eingaben. Melden Sie sich zum Aktualisieren erneut an.':'Anmeldung fehlgeschlagen oder Sitzung abgelaufen. Prüfen Sie Ihre Zugangsdaten und Verbindung.';
+ }finally{busy=false;el('workspace').inert=false;el('signIn').disabled=false}
+}
+const rpc=(op,payload={})=>request('/rest/v1/rpc/modularium_portal',{org:el('org').value||null,op,payload});
+async function load(op='read',payload={}){
+ const start=epoch;
+ const result=await rpc(op,payload);
+ if(start!==epoch)return;
+ data=result;el('brand').textContent=data.name;el('role').textContent=names[data.role];el('identity').style.borderColor=data.color;
+ el('org').selectedOptions[0].textContent=data.name;
+ render();
+}
+function render(){
+ const panel=el('panel'),tabs=el('tabs');panel.replaceChildren();tabs.replaceChildren();
+ const edit=['owner','admin'].includes(data.role);
+ const sections=['Lizenzen'];
+ if(edit||data.role==='finance')sections.push('Verträge');
+ if(data.charges)sections.push('Abrechnung');
+ if(edit)sections.push('Branding','Team');
+ if(data.events)sections.push('Protokoll');
+ if(!sections.includes(tab))tab='Lizenzen';
+ for(const title of sections){
+ const b=node(tabs,'button',title);b.setAttribute('aria-pressed',String(tab===title));b.onclick=()=>{tab=title;render()};
+ }
+ node(panel,'h2',tab);
+ if(tab==='Lizenzen'||tab==='Verträge'){
+ if(!data.licenses.length)node(panel,'p','Noch keine freigegebenen Verträge.');
+ for(const item of data.licenses){
+ const box=node(panel,'article');node(box,'h3',names[item.module]+' · '+item.domain);
+ node(box,'p',item.starts+' bis vor '+item.ends+' (UTC)');
+ if(tab==='Verträge'){
+ node(box,'strong',item.reference+' · '+eur(item.cents)+(item.cadence==='once'?' einmalig':' monatlich'));
+ node(box,'p',item.terms);
+ }else{
+ node(box,'p',item.available?(item.enabled?'Freigeschaltet':'Deaktiviert'):item.status==='active'?'Außerhalb der Laufzeit':names[item.status]);
+ if(edit&&item.available){
+ node(box,'small','Eine Deaktivierung ändert weder Vertrag noch Abrechnung.');node(box,'br');
+ node(box,'button',item.enabled?'Modul deaktivieren':'Modul freischalten').onclick=()=>run(()=>load('toggle',{id:item.id,enabled:!item.enabled}));
+ }
+ }
+ }
+ }else if(tab==='Abrechnung'){
+ node(panel,'p','Offene Positionen · '+eur(data.charges.reduce((s,c)=>s+(c.paid_at?0:c.cents),0)));
+ node(panel,'small','Abrechnungsübersicht · kein Rechnungsbeleg');
+ for(const c of data.charges){
+ const ref=data.licenses.find(l=>l.id===c.contract)?.reference||c.contract;
+ node(panel,'article',c.due+' · '+ref+' · '+eur(c.cents)+' · '+(c.paid_at?'Bezahlt':'Offen'));
+ }
+ }else if(tab==='Branding'){
+ const name=node(node(panel,'label','Anzeigename'),'input');name.value=data.name;name.maxLength=80;
+ const color=node(node(panel,'label','Markenfarbe'),'input');color.type='color';color.value=data.color;
+ node(panel,'button','Marke speichern').onclick=()=>run(()=>load('brand',{name:name.value,color:color.value}));
+ }else if(tab==='Team'){
+ for(const m of data.team)node(panel,'article',names[m.role]+' · '+m.account);
+ if(data.role==='owner'){
+ const user=node(node(panel,'label','Bestätigte Konto-ID aus „Mein Konto“'),'input');
+ const role=node(node(panel,'label','Berechtigung'),'select');
+ for(const k of ['viewer','finance','admin','remove'])role.add(new Option(names[k],k));
+ node(panel,'button','Zugriff aktualisieren').onclick=()=>run(()=>load('member',{account:user.value.trim(),role:role.value}));
+ }
+ }else if(tab==='Protokoll'){
+ node(panel,'small','Die letzten 100 Änderungen');
+ const tables={tenants:'Unternehmen',members:'Team',charges:'Abrechnung',contracts:'Vertrag'};
+ const actions={INSERT:'angelegt',UPDATE:'geändert',DELETE:'entfernt'};
+ for(const event of data.events){
+ const [t,a]=event.kind.split('.');
+ node(panel,'article',new Date(event.at).toLocaleString('de-DE')+' · '+tables[t]+' '+actions[a]+' · '+(event.actor||'System'));
+ }
+ }
+}
+el('signin').onsubmit=e=>{
+ e.preventDefault();
+ run(async()=>{
+ const password=el('password').value;el('password').value='';
+ const session=await request('/auth/v1/token?grant_type=password',{email:el('email').value.trim(),password});
+ token=session.access_token;timer=setTimeout(reset,Math.min(session.expires_in,3600)*1000);
+ el('uid').textContent='Konto-ID · '+session.user.id;
+ el('workspace').hidden=el('logout').hidden=false;el('login').hidden=true;
+ const start=epoch,orgs=await rpc('list');
+ if(start!==epoch)return;
+ for(const o of orgs)el('org').add(new Option(o.name,o.id));
+ if(orgs.length)await load();else el('panel').textContent='Noch kein Unternehmen zugeordnet. Teilen Sie dem Inhaber die Konto-ID unter „Mein Konto“ mit.';
+ });
+};
+el('org').onchange=()=>run(async()=>{
+ el('panel').replaceChildren();el('tabs').replaceChildren();el('brand').textContent='Unternehmen wird geladen';el('role').textContent='';tab='Lizenzen';await load();
+});
+el('change').onclick=()=>run(async()=>{
+ const input=el('newPassword');
+ if(input.value.length<14){el('notice').textContent='Bitte mindestens 14 Zeichen eingeben.';return}
+ const password=input.value;input.value='';
+ await request('/auth/v1/user',{password},'PUT');el('notice').textContent='Passwort aktualisiert.';
+});
+el('logout').onclick=()=>{const auth=token;reset();request('/auth/v1/logout?scope=local',{},'POST',auth).catch(()=>{el('notice').textContent='Lokal abgemeldet. Serverseitige Abmeldung konnte nicht bestätigt werden.'})};
+window.addEventListener('pagehide',reset);
+el('signIn').disabled=false;
+</script>
+</body></html>

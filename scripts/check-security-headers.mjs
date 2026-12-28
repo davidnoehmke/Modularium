@@ -33,7 +33,7 @@ const policy = [
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com",
-  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
+  "connect-src 'self' https://uwcqgbzximpatignievp.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
