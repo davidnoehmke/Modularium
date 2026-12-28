@@ -3,6 +3,8 @@ export const publicFiles = [
   'lizenzen/index.html',
   'lizenzen/real-estate/index.html',
   'portal/index.html',
+  'authenticator/index.html',
+  'authenticator/style.css',
   'portal/real-estate/index.html',
   'solutions/real-estate/index.html',
   'analytics-consent.js',

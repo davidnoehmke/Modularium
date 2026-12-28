@@ -42,6 +42,10 @@ p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywh
 <p>Zugang oder Passwort benötigen Sie über Ihren Ansprechpartner bei Modularium.</p>
 <a href="mailto:david.noehmke@googlemail.com?subject=Portalzugang">Zugang anfragen</a>
 </section>
+<section id="mfa" hidden>
+<h2>Zweiter Faktor</h2><a href="/authenticator/" target="_blank" rel="noopener noreferrer">Modularium Authenticator öffnen</a><p id="setup"></p>
+<label>Authenticator<select id="factor"></select></label>
+<form id="proof"><label>Sechsstelliger Code<input id="otp" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label><button>Bestätigen</button></form></section>
 <div id="workspace" hidden>
 <section id="identity"><small id="role"></small><h1 id="brand">Kundenkonto</h1>
 <label>Unternehmen<select id="org"></select></label>
@@ -49,6 +53,9 @@ p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywh
 <label>Neues Passwort<input type="password" id="newPassword" autocomplete="new-password" minlength="14"></label>
 <button id="change">Passwort aktualisieren</button></details>
 </section>
+<section id="trial"><h2>24 Stunden kostenlos testen</h2>
+<p>Einmal pro bestätigtem Konto. Bis zu fünf eigene Produkte im privaten Testkatalog. Keine automatische Verlängerung oder Veröffentlichung.</p>
+<div id="trialBody"></div></section>
 <nav id="tabs" aria-label="Portalbereiche"></nav>
 <section id="panel"></section>
 </div>
@@ -67,6 +74,7 @@ function node(parent,tag,text){
  const n=document.createElement(tag); n.textContent=text??'';parent.append(n);return n;
 }
 function reset(){
+ clearTimeout(expiry);el('mfa').hidden=true;el('otp').value='';for(const id of ['trialBody','factor','setup'])el(id).replaceChildren();
  ++epoch;clearTimeout(timer);token='';data=null;tab='Lizenzen';
  for(const id of ['panel','tabs','org','brand','role','uid','notice'])el(id).replaceChildren();
  el('identity').style.borderColor='';el('workspace').hidden=el('logout').hidden=true;
@@ -160,15 +168,68 @@ function render(){
 el('signin').onsubmit=e=>{
  e.preventDefault();
  run(async()=>{
- const password=el('password').value;el('password').value='';
+ const stamp=epoch;const password=el('password').value;el('password').value='';
  const session=await request('/auth/v1/token?grant_type=password',{email:el('email').value.trim(),password});
+ if(stamp!==epoch)return;
  token=session.access_token;timer=setTimeout(reset,Math.min(session.expires_in,3600)*1000);
  el('uid').textContent='Konto-ID · '+session.user.id;
- el('workspace').hidden=el('logout').hidden=false;el('login').hidden=true;
+ el('logout').hidden=false;el('login').hidden=true;
+ const factors=(session.user.factors||[]).filter(f=>f.status==='verified')
+ const available=factors.filter(f=>f.factor_type==='totp')
+ if(!factors.length){
+ const f=await request('/auth/v1/factors',{factor_type:'totp',friendly_name:'Modularium '+Date.now(),issuer:'Modularium'})
+ if(stamp!==epoch)return
+ el('setup').textContent='Speichern Sie diesen persönlichen Schlüssel im Modularium Authenticator auf einem separaten Gerät. Geben Sie ihn niemals weiter.\\n'+f.totp.secret
+ available.push(f)
+ }
+ if(!available.length){el('notice').textContent='Kein unterstützter Faktor. Bitte wenden Sie sich an den Betreiber.';return}
+ for(const f of available)el('factor').add(new Option(f.friendly_name||'TOTP',f.id))
+ el('mfa').hidden=false;el('otp').focus()
+ });
+};
+let expiry
+async function trial(op='read',payload={}){
+ const stamp=epoch
+ const t=await request('/rest/v1/rpc/modularium_trial',{op,payload})
+ if(stamp!==epoch)return
+ clearTimeout(expiry)
+ const box=el('trialBody');box.replaceChildren()
+ function line(text){const p=document.createElement('p');p.textContent=text;box.append(p)}
+ function action(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=()=>run(fn);box.append(b)}
+ if(t.state==='new')return action('Testtoken generieren',()=>trial('issue'))
+ if(t.state==='pending'){
+ line('Persönlicher Testtoken · '+t.ticket)
+ return action('Token einlösen und 24 Stunden starten',()=>trial('activate',{ticket:t.ticket}))
+ }
+ if(t.state!=='active')return line('Testzeit beendet.')
+ const end=new Date(t.ends)
+ line('Aktiv bis '+end.toLocaleString('de-DE')+' · '+t.products.length+' / 5 Produkte')
+ expiry=setTimeout(()=>{box.replaceChildren();line('Testzeit abgelaufen. Bitte erneut anmelden.')},Math.max(0,end-Date.now()))
+ for(const item of t.products)line(item.title+' · '+(item.cents/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'}))
+ if(t.products.length===5)return
+ const f=document.createElement('form')
+ f.innerHTML='<label>Produktname<input required maxlength="90" name="title"></label><label>Preis in Euro<input name="price" type="number" step="0.01" min="0" max="999999.99" required></label><button>Produkt anlegen</button>'
+ f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);run(()=>trial('add',{title:d.get('title'),cents:Math.round(Number(d.get('price'))*100)}))}
+ box.append(f)
+}
+el('proof').onsubmit=e=>{
+ e.preventDefault()
+ run(async()=>{
+ const stamp=epoch,path='/auth/v1/factors/'+encodeURIComponent(el('factor').value)
+ const code=el('otp').value;el('otp').value=''
+ const challenge=await request(path+'/challenge',{})
+ if(stamp!==epoch)return
+ const verified=await request(path+'/verify',{challenge_id:challenge.id,code})
+ if(stamp!==epoch||!verified.access_token)return
+ token=verified.access_token
+ el('setup').replaceChildren();el('mfa').hidden=true
+ el('workspace').hidden=false
+ await trial()
+ if(stamp!==epoch)return
  const start=epoch,orgs=await rpc('list');
  if(start!==epoch)return;
  for(const o of orgs)el('org').add(new Option(o.name,o.id));
- if(orgs.length)await load();else el('panel').textContent='Noch kein Unternehmen zugeordnet. Teilen Sie dem Inhaber die Konto-ID unter „Mein Konto“ mit.';
+ if(orgs.length)await load();else el('panel').textContent='Für den Testkatalog ist keine Firmenzuordnung erforderlich.';
  });
 };
 el('org').onchange=()=>run(async()=>{
