@@ -31,3 +31,5 @@ Wichtige Fakten:
 - [AGB](https://www.modularium.io/agb/)
 - [Datenschutz](https://www.modularium.io/datenschutz/)
 - [Legal & Trust Center](https://www.modularium.io/rechtliches/)
+
+- [B2B-Lizenzplaner](https://www.modularium.io/lizenzen/): Room-Studio-Pilot oder individuelle Enterprise-Anfrage nach Modulen, Sortiment, Domains und Integration.

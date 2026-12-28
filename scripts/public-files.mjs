@@ -1,5 +1,6 @@
 export const publicFiles = [
   'index.html',
+  'lizenzen/index.html',
   'analytics-consent.js',
   'analytics-consent.css',
   'llms.txt',
