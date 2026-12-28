@@ -12,7 +12,7 @@ const server=createServer((req,res)=>{
  res.setHeader('content-type',path.endsWith('.css')?'text/css':'text/html; charset=utf-8');res.end(html)
 })
 server.listen(3000,'127.0.0.1')
-const browser=await chromium.launch()
+const browser=await chromium.launch({channel:'chrome'})
 try{
  const page=await browser.newPage({viewport:{width:390,height:844}})
  page.setDefaultTimeout(12000)
