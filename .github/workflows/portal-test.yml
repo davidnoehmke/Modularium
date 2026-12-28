@@ -1,5 +1,7 @@
 name: Test portal on disposable Supabase
 on:
+  push:
+    branches: ['feature/portal-authenticator-trial']
   pull_request:
     paths:
       - 'portal/**'
