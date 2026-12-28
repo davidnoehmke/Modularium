@@ -1,6 +1,7 @@
 export const publicFiles = [
   'index.html',
   'lizenzen/index.html',
+  'lizenzen/real-estate/index.html',
   'portal/index.html',
   'portal/real-estate/index.html',
   'solutions/real-estate/index.html',

@@ -13,7 +13,7 @@ assert.match(policy,/connect-src 'self' https:\/\/uwcqgbzximpatignievp\.supabase
 for (const file of publicFiles.filter(f=>f.endsWith('.html'))) {
   const html=readFileSync(new URL(file,root),'utf8');
   assert.doesNotMatch(html,/<script[^>]+src=["']https:\/\/(?:[^/]*\.)?google(?:tagmanager|-analytics)\.com/i);
-  const optional = ['portal/index.html','lizenzen/index.html','portal/real-estate/index.html','solutions/real-estate/index.html'].includes(file);
+  const optional = ['portal/index.html','lizenzen/index.html','lizenzen/real-estate/index.html','portal/real-estate/index.html','solutions/real-estate/index.html'].includes(file);
   assert.equal((html.match(/<script defer src="\/analytics-consent.js"><\/script>/g)||[]).length,optional?0:1);
 }
 
