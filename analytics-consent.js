@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const id = 'G-CHVKM1HS90';
+  // Temporary privacy hold. Re-enable only after Google-side collection settings are verified.
+  const analyticsEnabled = false;
   const key = 'modularium.analytics-consent.v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const grantCookie = 'modularium_analytics_grant';
@@ -73,7 +75,7 @@
     } catch {}
   }
   function start() {
-    if (!production || loaded || readChoice() !== 'granted') return;
+    if (!analyticsEnabled || !production || loaded || readChoice() !== 'granted') return;
     loaded = true;
     window[disabledKey] = false;
     window.dataLayer = window.dataLayer || [];
@@ -141,6 +143,38 @@
     button.textContent = label;
     button.addEventListener('click', action);
     return button;
+  }
+  if (!analyticsEnabled) {
+    // Do not invite consent or create an analytics runtime while collection is paused.
+    // Invalidate any historical grant so reactivation requires a fresh opt-in.
+    const pause = () => {
+      window[disabledKey] = true;
+      if (readChoice() === 'granted') invalidateGrant();
+      else removeGrantCookie();
+      if (production) clearCookies();
+    };
+    pause();
+    window.addEventListener('pageshow', pause);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') pause();
+    });
+    const notice = document.createElement('a');
+    notice.className = 'analytics-consent-settings';
+    notice.href = '/datenschutz/';
+    notice.textContent = 'Google Analytics vorübergehend deaktiviert';
+    (document.querySelector('footer') || document.body).append(notice);
+    if (location.pathname.replace(/\/$/, '') === '/datenschutz') {
+      const heading = [...document.querySelectorAll('h2')].find(
+        node => node.textContent === 'Optionale Reichweitenmessung mit Google Analytics 4'
+      );
+      if (heading) {
+        const statusNotice = document.createElement('p');
+        statusNotice.setAttribute('role', 'status');
+        statusNotice.textContent = 'Aktueller Status: Google Analytics 4 ist vorübergehend deaktiviert. Es wird kein Google-Analytics-Tag geladen, auch bei einer früher gespeicherten Zustimmung nicht. Beim erneuten Seitenaufruf werden frühere Analytics-Zustimmungen und Analytics-Cookies soweit vom Browser zugelassen entfernt bzw. ungültig gemacht. Die nachfolgenden Hinweise beschreiben die vorgesehene Nutzung nach einer möglichen erneuten Aktivierung; diese erfordert eine neue Einwilligung.';
+        heading.after(statusNotice);
+      }
+    }
+    return;
   }
   banner = document.createElement('section');
   banner.className = 'analytics-consent';

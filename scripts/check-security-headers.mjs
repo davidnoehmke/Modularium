@@ -26,14 +26,14 @@ for (const file of publicFiles.filter((file) => file.endsWith('.html'))) {
   }
 }
 
-const expectedScriptSrc = "script-src 'self' https://www.googletagmanager.com " + [...allowedScripts].sort().join(' ');
+const expectedScriptSrc = "script-src 'self' " + [...allowedScripts].sort().join(' ');
 const policy = [
   "default-src 'none'",
   expectedScriptSrc,
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com",
-  "connect-src 'self' https://uwcqgbzximpatignievp.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
+  "img-src 'self'",
+  "connect-src 'self' https://uwcqgbzximpatignievp.supabase.co",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
