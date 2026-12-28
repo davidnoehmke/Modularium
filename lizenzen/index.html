@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B-Lizenzplaner für White-Label-Konfiguratoren | Modularium</title>
+<meta name="description" content="Planen Sie Ihre B2B-Softwarelizenz für Raumplanung, Pflanzenlicht, Substrate und Anzucht. Vergleichen Sie den Room-Studio-Piloten mit einer individuellen Enterprise-Anfrage.">
+<link rel="canonical" href="https://www.modularium.io/lizenzen/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#102939;font:1rem/1.5 system-ui,sans-serif}
+header,aside{background:#0b2333;color:white}header>div,main,footer{max-width:1160px;margin:auto;padding:0 5%}
+header>div,nav,label,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,footer,.row{justify-content:space-between;padding-block:20px}
+a{color:inherit;text-underline-offset:4px}nav,footer{font-size:.9rem}b{font-size:1.28rem;letter-spacing:-.04em}
+h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.09;letter-spacing:-.055em;margin:10px 0}
+p{margin:8px 0 20px}main{padding-top:40px}small{font-size:.8rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:#116961}
+section{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start;margin:32px 0}
+article,aside{border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 4px 18px #10293909;min-width:0}
+article{background:white;border:1px solid #dfe7ea}h2,legend{font-size:1.18rem;letter-spacing:-.025em;font-weight:700;margin:0 0 12px;padding:0}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{cursor:pointer;font-size:.94rem;font-weight:550;gap:7px}
+fieldset label{border:1px solid #cad6dc;padding:13px;border-radius:10px;flex-wrap:nowrap}
+label:has(:checked){background:#e8faf5;border-color:#148075}
+input,select,button,.action{font:inherit;border:1px solid #bacbd1;border-radius:9px;padding:10px;color:inherit;background:white;width:100%;min-width:0}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#09665b;flex-shrink:0}
+select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#124 50%) right 19px center/6px 6px no-repeat,linear-gradient(135deg,#124 50%,transparent 50%) right 13px center/6px 6px no-repeat}
+article>label,.grid+label{margin-top:16px}
+aside small{color:#75e6cb}aside h2{font-size:1.65rem;margin:10px 0 0}aside p,aside li{color:#d1dfe7;font-size:.94rem}
+ul{padding-left:20px}li{margin:6px 0}.row{border-block:1px solid #38505f;font-size:.94rem;margin-bottom:18px}
+.action,button{display:block;text-align:center;cursor:pointer;text-decoration:none;background:#75e6cb;color:#092332;border:0;font-weight:700;padding:13px}
+button{color:white;background:transparent;border:1px solid #66808d;margin-top:10px}
+.action:hover,button:hover{background:#aaf6e6;color:#092332}
+[hidden]{display:none!important}details{margin-top:18px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .94rem/1.5 system-ui}
+:focus-visible{outline:3px solid #de8924;outline-offset:3px}
+@media(max-width:820px){section{grid-template-columns:1fr}main{padding-top:25px}}
+@media(max-width:510px){fieldset.grid,.grid:has(input[type=checkbox]){grid-template-columns:1fr}}
+@media print{header,article,footer,button,.action,details,aside>p:last-child{display:none}section{display:block}aside,aside p,aside li{color:black;background:white}}
+</style>
+</head>
+<body>
+<header><div><nav><svg aria-hidden="true" width="36" height="36" viewBox="0 0 60 60"><path fill="#75e6cb" d="M5 48V15L17 7L30 18L43 7L55 15V48L43 41V24L30 35L17 24V41Z"/><path fill="#20a9a2" d="M30 18L43 7L55 15L30 35Z"/></svg><b>Modularium</b></nav><nav><a href="/portal/">Kundenportal</a><a href="https://www.modularium.io/solutions/white-label/">Module ansehen</a><a href="https://leaferservice.com/collections/interieur-solutions#InterieurRoomBuilderHeading">Room Studio testen</a></nav></div></header>
+<main>
+<small>White Label / B2B-Lizenzplaner</small>
+<h1>Welche Lizenz passt zu Ihrem Shop?</h1>
+<p>Wählen Sie Module und Einsatzumfang. Sie sehen direkt, ob der Room-Studio-Pilot infrage kommt.</p>
+<section>
+<article>
+<fieldset><legend>Module auswählen</legend>
+<div class="grid">
+<label><input type="checkbox" checked value="LEAF Room Studio">LEAF Room Studio</label>
+<label><input type="checkbox" value="Pflanzenlicht-Finder">Pflanzenlicht-Finder</label>
+<label><input type="checkbox" value="Substrat-Konfigurator">Substrat-Konfigurator</label>
+<label><input type="checkbox" value="Anzuchtkalender">Anzuchtkalender</label>
+</div></fieldset>
+<h2>Einsatzumfang</h2>
+<div class="grid">
+<label>Artikel insgesamt<input required id="items" type="number" min="1" step="1" value="20"></label>
+<label>Shop-Domains<input required id="shops" type="number" min="1" step="1" value="1"></label>
+</div>
+<label>Einsatz<select id="term"><option>30 Tage testen</option><option>Dauerbetrieb</option></select></label>
+<label>Integration<select id="integration"><option>Im Erstgespräch klären</option><option>Shopify mit Warenkorb</option><option>Headless über API</option><option>ERP oder PIM</option></select></label>
+<label>Servicebedarf<select id="support"><option>Im Erstgespräch klären</option><option>Support mit Reaktionszeiten</option><option>Verfügbarkeitsvereinbarung (SLA)</option></select></label>
+</article>
+<aside>
+<small>Ihre Lizenzanfrage</small>
+<noscript>Bitte aktivieren Sie JavaScript oder schreiben Sie an david.noehmke@googlemail.com.</noscript>
+<div aria-live="polite"><h2 id="plan"></h2><p id="reason"></p><div class="row" id="price"></div></div>
+<div id="result" hidden>
+<strong>Vor der Freigabe klären wir</strong>
+<ul><li>Markenauftritt, Domains und Nutzungsrechte</li><li>Datenquellen, Schnittstellen und Abnahmekriterien</li><li>Einrichtungskosten, Laufzeit, Support und Datenschutz</li></ul>
+<a class="action" id="mail">E-Mail-Entwurf öffnen</a>
+<button id="save">Anfrage als Text speichern</button>
+<details><summary>Anfragetext prüfen</summary><pre id="preview"></pre></details>
+<p>Unverbindlich. Sie versenden die Anfrage selbst. Es entsteht keine Bestellung.</p>
+</div></aside>
+</section>
+<h2>Was umfasst der Pilot?</h2>
+<p>Unternehmen können LEAF Room Studio 30 Tage mit bis zu 20 Artikeln für einmalig 299 € testen. Der Pilot endet automatisch. Für weitere Module, mehrere Shops, spezielle Schnittstellen oder Servicevereinbarungen prüfen wir den Aufwand individuell.</p>
+</main>
+<footer><span>© Modularium</span><nav><a href="https://www.modularium.io/impressum/">Impressum</a><a href="https://www.modularium.io/datenschutz/">Datenschutz</a><a href="https://www.modularium.io/agb/">AGB</a></nav></footer>
+<script>
+const byId = id => document.getElementById(id);
+const modules = [...document.querySelectorAll('input[type=checkbox]')];
+const fields = ['items','shops','term','integration','support'].map(byId);
+function update(){
+  const [items, shops, term, integration, support] = fields;
+  const chosen = modules.filter(m => m.checked).map(m => m.value);
+  const valid = chosen.length && [items,shops].every(el => el.validity.valid && Number.isSafeInteger(el.valueAsNumber));
+  byId('result').hidden = !valid;
+  byId('price').hidden = !valid;
+  if (!valid){
+    byId('plan').textContent = 'Auswahl ergänzen';
+    byId('reason').textContent = chosen.length ? 'Bitte geben Sie für Artikel und Domains jeweils eine positive ganze Zahl ein.' : 'Bitte wählen Sie mindestens ein Modul.';
+    byId('mail').removeAttribute('href');
+    byId('preview').textContent = '';
+    return;
+  }
+  const reasons = [];
+  if(chosen.length !== 1 || !modules[0].checked) reasons.push('Modulauswahl außerhalb des Room-Studio-Piloten');
+  if(items.valueAsNumber > 20) reasons.push('mehr als 20 Artikel');
+  if(shops.valueAsNumber > 1) reasons.push('mehrere Domains');
+  if(term.selectedIndex) reasons.push('Dauerbetrieb');
+  if(integration.selectedIndex) reasons.push('spezifische Integration');
+  if(support.selectedIndex) reasons.push('individuelle Serviceanforderungen');
+  const plan = reasons.length ? 'Enterprise-Anfrage' : 'Room-Studio-Pilot';
+  const price = reasons.length ? 'Preis nach Aufwandsermittlung' : '299 € einmalig · keine USt nach § 19 UStG';
+  byId('plan').textContent = plan;
+  byId('reason').textContent = reasons.length ? 'Individuelle Prüfung für ' + reasons.join(', ') + '.' : '30 Tage mit bis zu 20 Artikeln. Keine automatische Verlängerung.';
+  byId('price').textContent = price;
+  const to = 'david.noehmke@googlemail.com';
+  const subject = 'Modularium | '+plan;
+  const body = ['Guten Tag,','','bitte prüfen Sie folgende B2B-Lizenzanfrage.','Module: '+chosen.join(', '),'Artikel: '+items.valueAsNumber,'Domains: '+shops.valueAsNumber,'Einsatz: '+term.value,'Integration: '+integration.value,'Service: '+support.value,'Preisrahmen: '+price,'','Bitte weisen Sie Einrichtung und laufende Kosten getrennt aus und nennen Sie Nutzungsrechte, Laufzeit, Kündigungsbedingungen, Datenschutz und Abnahmekriterien.','','Viele Grüße'].join('\r\n');
+  byId('preview').textContent = 'An: '+to+'\nBetreff: '+subject+'\n\n'+body;
+  byId('mail').href = 'mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+byId('save').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([byId('preview').textContent],{type:'text/plain;charset=utf-8'}));
+  link.download = 'Modularium-Lizenzanfrage.txt';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+document.addEventListener('input',update);
+window.addEventListener('pageshow',update);
+update();
+</script>
+</body></html>
