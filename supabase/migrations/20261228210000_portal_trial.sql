@@ -101,3 +101,7 @@ begin
 end $$;
 revoke all on function public.modularium_trial(text,jsonb) from public,anon;
 grant execute on function public.modularium_trial(text,jsonb) to authenticated;
+-- Retain the used entitlement marker, remove expired product data hourly.
+select cron.schedule('modularium-trial-expiry','23 * * * *',$job$
+ update licensing.product_trials set products='[]' where ends_at<=now() and products<>'[]'
+$job$);

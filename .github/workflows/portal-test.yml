@@ -1,7 +1,5 @@
 name: Test portal on disposable Supabase
 on:
-  push:
-    branches: ['feature/portal-authenticator-trial']
   pull_request:
     paths:
       - 'portal/**'
@@ -58,3 +56,6 @@ jobs:
             psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$file" >/dev/null
           done
           node tests/portal-auth.mjs
+          npm install --no-save --ignore-scripts --no-audit playwright@1.56.1
+          npx playwright install chromium --only-shell
+          node tests/portal-browser.mjs

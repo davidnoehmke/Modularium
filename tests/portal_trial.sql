@@ -19,6 +19,13 @@ begin
  perform public.modularium_trial('issue');
  begin perform public.modularium_trial('activate',jsonb_build_object('ticket',ticket));raise exception 'foreign';exception when insufficient_privilege then null;end;
  perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'session_id',sid,'aal','aal2')::text,true);
+ perform public.modularium_portal(org,'unlock',jsonb_build_object('account',v));
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',v,'session_id',vid,'aal','aal2')::text,true);
+ begin perform public.modularium_portal(org,'read');raise exception 'stale session';exception when insufficient_privilege then null;end;
+ update auth.sessions set created_at=clock_timestamp()+interval '1 second' where id=vid;
+ perform public.modularium_portal(org,'read');
+ begin perform public.modularium_portal(org,'lock',jsonb_build_object('account',u));raise exception 'viewer locked owner';exception when insufficient_privilege then null;end;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'session_id',sid,'aal','aal2')::text,true);
  perform public.modularium_trial('activate',jsonb_build_object('ticket',ticket));
  begin perform public.modularium_trial('activate',jsonb_build_object('ticket',ticket));raise exception 'replay';exception when insufficient_privilege then null;end;
  for i in 1..5 loop a:=public.modularium_trial('add','{"title":"Test","cents":99}');end loop;
@@ -26,5 +33,7 @@ begin
  begin perform public.modularium_trial('add','{"title":"Test","cents":99}');raise exception 'six';exception when raise_exception then if sqlerrm<>'invalid product or limit' then raise;end if;end;
  update licensing.product_trials set ends_at=now()-interval '1 minute' where account=u;
  if public.modularium_trial('issue')->>'state' is distinct from 'expired' then raise exception 'expiry';end if;
+ delete from auth.sessions where id=sid;
+ begin perform public.modularium_trial('read');raise exception 'revoked session';exception when insufficient_privilege then null;end;
 end $$;
 rollback;

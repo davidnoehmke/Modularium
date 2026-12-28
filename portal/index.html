@@ -26,6 +26,7 @@ p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywh
 #switch{width:100%;margin-top:12px;background:#def6ed;color:#115448}
 #setup{overflow-wrap:anywhere}#notice{max-width:640px;margin:auto auto 20px}
 #trial{border-top:6px solid #187461}#trialBody p{overflow-wrap:anywhere}
+#health{max-width:510px;margin:18px auto;color:#375563;font-size: .92rem}#health summary{text-align:center}#health p{margin:8px 0}article button{margin:8px 8px 0 0}
 </style>
 </head>
 <body>
@@ -67,6 +68,9 @@ p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywh
 <nav id="tabs" aria-label="Portalbereiche"></nav>
 <section id="panel"></section>
 </div>
+<details id="health"><summary>Systemstatus · <span id="summary">Prüfung läuft</span></summary>
+<p id="metrics"></p><button id="refresh" type="button">Erneut prüfen</button>
+<p>Messung in diesem Browser ohne Übermittlung der Ladezeiten. Die Dienstprüfung umfasst Anmeldung und Datenbank. Die Zustellung von E-Mails wird separat geprüft.</p></details>
 </main>
 <footer><a href="/">Modularium</a><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a></footer>
 <script>
@@ -161,7 +165,17 @@ function render(){
  const color=node(node(panel,'label','Markenfarbe'),'input');color.type='color';color.value=data.color;
  node(panel,'button','Marke speichern').onclick=()=>run(()=>load('brand',{name:name.value,color:color.value}));
  }else if(tab==='Team'){
- for(const m of data.team)node(panel,'article',names[m.role]+' · '+m.account);
+ for(const m of data.team||[]){
+ const locked=data.locked?.includes(m.account)
+ const box=node(panel,'article',names[m.role]+' · '+m.account+(locked?' · Gesperrt':''))
+ if(m.role==='owner'||(m.role==='admin'&&data.role!=='owner'))continue
+ function control(label,op){
+ node(box,'button',label).onclick=()=>{if(confirm(label+' für dieses Teammitglied? Die Änderung gilt nur für dieses Unternehmen.'))run(()=>load(op,{account:m.account}))}
+ }
+ control(locked?'Entsperren':'Zugang sperren',locked?'unlock':'lock')
+ if(!locked)control('Neue 2FA-Anmeldung verlangen','reauth')
+}
+node(panel,'p','Die Entsperrung erfordert eine neue Anmeldung mit Passwort und zweitem Faktor. Bei Geräteverlust muss der Betreiber die Identität separat prüfen.')
  if(data.role==='owner'){
  const user=node(node(panel,'label','Bestätigte Konto-ID aus „Mein Konto“'),'input');
  const role=node(node(panel,'label','Berechtigung'),'select');
@@ -170,8 +184,8 @@ function render(){
  }
  }else if(tab==='Protokoll'){
  node(panel,'small','Die letzten 100 Änderungen');
- const tables={tenants:'Unternehmen',members:'Team',charges:'Abrechnung',contracts:'Vertrag'};
- const actions={INSERT:'angelegt',UPDATE:'geändert',DELETE:'entfernt'};
+ const tables={access:'Zugriff',tenants:'Unternehmen',members:'Team',charges:'Abrechnung',contracts:'Vertrag'};
+ const actions={lock:'gesperrt',unlock:'entsperrt',reauth:'neue Anmeldung verlangt',INSERT:'angelegt',UPDATE:'geändert',DELETE:'entfernt'};
  for(const event of data.events){
  const [t,a]=event.kind.split('.');
  node(panel,'article',new Date(event.at).toLocaleString('de-DE')+' · '+tables[t]+' '+actions[a]+' · '+(event.actor||'System'));
@@ -303,6 +317,27 @@ el('change').onclick=()=>run(async()=>{
  await request('/auth/v1/user',{password},'PUT');el('notice').textContent='Passwort aktualisiert.';
 });
 el('logout').onclick=()=>{const auth=token;reset();request('/auth/v1/logout?scope=local',{},'POST',auth).catch(()=>{el('notice').textContent='Lokal abgemeldet. Serverseitige Abmeldung konnte nicht bestätigt werden.'})};
+async function health(){
+ const refresh=el('refresh')
+ if(refresh.disabled)return
+ refresh.disabled=true
+ const measure=async(path,body,ok)=>{
+ const t=performance.now()
+ try{
+ const res=await fetch(base+path,{method:body?'POST':'GET',headers:{apikey:key,...(body?{'Content-Type':'application/json'}:{})},body,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(4500)})
+ if(!res.ok||!ok(await res.json()))throw Error()
+ return Math.round(performance.now()-t)+' ms'
+ }catch{return 'nicht bestätigt'}
+ }
+ const [auth,db]=await Promise.all([measure('/auth/v1/settings',undefined,x=>x.external?.email&&x.mailer_autoconfirm===false&&!x.disable_signup),measure('/rest/v1/rpc/modularium_health','{}',x=>x===true)])
+ const nav=performance.getEntriesByType('navigation')[0]
+ const duration=nav?.loadEventEnd?Math.round(nav.loadEventEnd)+' ms':'nicht verfügbar'
+ el('summary').textContent=(auth.endsWith('ms')&&db.endsWith('ms')?'Dienste erreichbar':'Prüfung eingeschränkt')+' · '+duration
+ el('metrics').textContent=['Seitenladezeit '+duration,'E-Mail-Registrierung '+auth,'Datenbank '+db,'Geprüft um '+new Date().toLocaleTimeString('de-DE')].join('\\n')
+ refresh.disabled=false
+}
+el('refresh').onclick=health
+window.addEventListener('load',()=>setTimeout(health,0),{once:true})
 window.addEventListener('pagehide',reset);
 el('signIn').disabled=false;
 </script>
