@@ -24,15 +24,28 @@ jobs:
           node-version: 22
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.67.1
       - name: Start isolated database, Auth and local mail
         run: |
           set -eu
           mkdir -p /tmp/portal-ci
           cd /tmp/portal-ci
-          supabase init
-          sed -i '/^\[auth.email\]/,/^\[/{s/^enable_confirmations = false/enable_confirmations = true/;}' supabase/config.toml
-          sed -i 's|^additional_redirect_urls = .*|additional_redirect_urls = ["http://127.0.0.1:3000/portal/"]|' supabase/config.toml
+          mkdir -p supabase
+          cat >supabase/config.toml <<'CONFIG'
+          project_id = "portal-ci"
+          [auth]
+          site_url = "http://127.0.0.1:3000"
+          additional_redirect_urls = ["http://127.0.0.1:3000/portal/"]
+          [auth.email]
+          enable_signup = true
+          enable_confirmations = true
+          [auth.mfa.totp]
+          enroll_enabled = true
+          verify_enabled = true
+          [inbucket]
+          enabled = true
+          port = 54324
+          CONFIG
           supabase start -x studio,edge-runtime,logflare,vector,imgproxy,realtime,storage-api,postgres-meta,supavisor >/dev/null
           supabase status -o env > /tmp/portal-ci/local.env
       - name: Exercise registration, email, MFA and trial
@@ -41,7 +54,7 @@ jobs:
           set -a
           . /tmp/portal-ci/local.env
           set +a
-          for file in supabase/migrations/*_enterprise.sql supabase/migrations/*_portal_trial.sql tests/portal_trial.sql; do
+          for file in supabase/migrations/*_enterprise.sql supabase/migrations/*_real_estate.sql supabase/migrations/*_portal_trial.sql tests/portal_trial.sql; do
             psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$file" >/dev/null
           done
           node tests/portal-auth.mjs

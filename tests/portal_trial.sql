@@ -1,18 +1,24 @@
 begin;
 do $$
-declare u uuid:=gen_random_uuid(); v uuid:=gen_random_uuid(); ticket text; a jsonb;
+declare u uuid:=gen_random_uuid(); v uuid:=gen_random_uuid(); sid uuid:=gen_random_uuid(); vid uuid:=gen_random_uuid(); fid uuid:=gen_random_uuid(); gid uuid:=gen_random_uuid(); org uuid:=gen_random_uuid(); ticket text; a jsonb;
 begin
  insert into auth.users(id,email_confirmed_at) values(u,now()),(v,now());
- perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'aal','aal1')::text,true);
+ insert into auth.mfa_factors(id,user_id,factor_type,status,created_at,updated_at,secret) values(fid,u,'totp','verified',now(),now(),'fixture1'),(gid,v,'totp','verified',now(),now(),'fixture2');
+ insert into auth.sessions(id,user_id,created_at,updated_at,factor_id,aal) values(sid,u,now(),now(),fid,'aal2'),(vid,v,now(),now(),gid,'aal2');
+ insert into licensing.tenants(id,name) values(org,'Test company');
+ insert into licensing.members values(org,u,'owner'),(org,v,'viewer');
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'session_id',sid,'aal','aal1')::text,true);
  begin perform public.modularium_portal(null,'list');raise exception 'aal1';exception when insufficient_privilege then null;end;
  begin perform public.modularium_trial('issue');raise exception 'aal1 trial';exception when insufficient_privilege then null;end;
- perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'aal','aal2')::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'session_id',sid,'aal','aal2')::text,true);
  perform public.modularium_portal(null,'list');
+ perform public.modularium_portal(org,'lock',jsonb_build_object('account',v));
  ticket:=public.modularium_trial('issue')->>'ticket';
- perform set_config('request.jwt.claims',jsonb_build_object('sub',v,'aal','aal2')::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',v,'session_id',vid,'aal','aal2')::text,true);
+ begin perform public.modularium_portal(org,'read');raise exception 'blocked viewer';exception when insufficient_privilege then null;end;
  perform public.modularium_trial('issue');
  begin perform public.modularium_trial('activate',jsonb_build_object('ticket',ticket));raise exception 'foreign';exception when insufficient_privilege then null;end;
- perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'aal','aal2')::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',u,'session_id',sid,'aal','aal2')::text,true);
  perform public.modularium_trial('activate',jsonb_build_object('ticket',ticket));
  begin perform public.modularium_trial('activate',jsonb_build_object('ticket',ticket));raise exception 'replay';exception when insufficient_privilege then null;end;
  for i in 1..5 loop a:=public.modularium_trial('add','{"title":"Test","cents":99}');end loop;
