@@ -33,3 +33,5 @@ Wichtige Fakten:
 - [Legal & Trust Center](https://www.modularium.io/rechtliches/)
 
 - [B2B-Lizenzplaner](https://www.modularium.io/lizenzen/): Room-Studio-Pilot oder individuelle Enterprise-Anfrage nach Modulen, Sortiment, Domains und Integration.
+
+- [Real Estate Studio](https://www.modularium.io/solutions/real-estate/): Immobilienverwaltung, Kundenportale, CRM und Besichtigungsanfragen; fiktive Demo und individuelle B2B-Einrichtung.
