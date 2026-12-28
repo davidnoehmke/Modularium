@@ -26,7 +26,7 @@ p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywh
 </style>
 </head>
 <body>
-<header><b>Modularium</b><a href="/lizenzen/">Lizenz planen</a><button id="logout" hidden>Abmelden</button></header>
+<header><b>Modularium</b><a href="/lizenzen/">Lizenz planen</a><a href="/portal/real-estate/">Real Estate Studio</a><button id="logout" hidden>Abmelden</button></header>
 <main>
 <p id="notice" role="status"></p>
 <section id="login">
@@ -59,7 +59,7 @@ p{white-space:pre-wrap}#notice{font-weight:600;color:#863914;overflow-wrap:anywh
 const base='https://uwcqgbzximpatignievp.supabase.co', key='sb_publishable_juZleGYh4t5VHfEdN-H_rQ_uX8FuAq7';
 const el=id=>document.getElementById(id);
 const names={owner:'Inhaber',admin:'Administration',finance:'Finanzen',viewer:'Leserechte',
- room:'Room Studio',light:'Pflanzenlicht-Finder',substrate:'Substrat-Konfigurator',calendar:'Anzuchtkalender',
+ real_estate:'Real Estate Studio',room:'Room Studio',light:'Pflanzenlicht-Finder',substrate:'Substrat-Konfigurator',calendar:'Anzuchtkalender',
  active:'Aktiv',paused:'Pausiert',revoked:'Widerrufen',remove:'Zugriff entfernen'};
 const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n/100);
 let token='',data=null,epoch=0,timer,tab='Lizenzen',busy=false;
