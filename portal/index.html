@@ -252,7 +252,7 @@ el('signin').onsubmit=e=>{
  }
  const f=await request('/auth/v1/factors',{factor_type:'totp',friendly_name:'Modularium '+Date.now(),issuer:'Modularium'})
  if(stamp!==epoch)return
- el('setup').textContent='Speichern Sie diesen persönlichen Schlüssel im Modularium Authenticator auf einem separaten Gerät. Geben Sie ihn niemals weiter.\\n'+f.totp.secret
+ el('setup').textContent='Speichern Sie diesen persönlichen Schlüssel im Modularium Authenticator auf einem separaten Gerät. Geben Sie ihn niemals weiter.';el('setup').append(document.createElement('br'));node(el('setup'),'code',f.totp.secret)
  available.push(f)
  }
  if(!available.length){el('notice').textContent='Kein unterstützter Faktor. Bitte wenden Sie sich an den Betreiber.';return}
@@ -333,7 +333,7 @@ async function health(){
  const nav=performance.getEntriesByType('navigation')[0]
  const duration=nav?.loadEventEnd?Math.round(nav.loadEventEnd)+' ms':'nicht verfügbar'
  el('summary').textContent=(auth.endsWith('ms')&&db.endsWith('ms')?'Dienste erreichbar':'Prüfung eingeschränkt')+' · '+duration
- el('metrics').textContent=['Seitenladezeit '+duration,'E-Mail-Registrierung '+auth,'Datenbank '+db,'Geprüft um '+new Date().toLocaleTimeString('de-DE')].join('\\n')
+ el('metrics').textContent=['Seitenladezeit '+duration,'E-Mail-Registrierung '+auth,'Datenbank '+db,'Geprüft um '+new Date().toLocaleTimeString('de-DE')].join('\n')
  refresh.disabled=false
 }
 el('refresh').onclick=health
