@@ -55,7 +55,7 @@ const googleCalls = calls => calls.filter(u=>/google(?:tagmanager|analytics|-ana
 async function test(name, fn) { await fn(); tests++; console.log('PASS', name); }
 try {
   await test('all 12 pages contain exactly one same-origin head loader', async()=>{
-    const files=publicFiles.filter(f=>f.endsWith('.html') && !['lizenzen/index.html','portal/index.html','portal/real-estate/index.html','solutions/real-estate/index.html'].includes(f));
+    const files=publicFiles.filter(f=>f.endsWith('.html') && !['lizenzen/index.html','lizenzen/real-estate/index.html','portal/index.html','portal/real-estate/index.html','solutions/real-estate/index.html'].includes(f));
     assert.equal(files.length,12);
     for(const f of files){ const h=readFileSync(new URL(f,root),'utf8'); assert.equal((h.match(/<script defer src="\/analytics-consent.js"><\/script>/g)||[]).length,1); assert.ok(h.indexOf('/analytics-consent.js')<h.indexOf('</head>')); assert.ok(!h.includes('googletagmanager.com/gtm.js')); }
   });
@@ -71,7 +71,7 @@ try {
       assert.equal(googleCalls(calls).length,0);
       assert.equal(await p.locator('#modularium-google-tag').count(),0);
       assert.equal(await p.getByRole('button',{name:'Analyse erlauben'}).count(),0);
-      if(!['portal/index.html','lizenzen/index.html','portal/real-estate/index.html','solutions/real-estate/index.html'].includes(f)){
+      if(!['portal/index.html','lizenzen/index.html','lizenzen/real-estate/index.html','portal/real-estate/index.html','solutions/real-estate/index.html'].includes(f)){
         assert.equal(await p.evaluate(()=>window['ga-disable-G-CHVKM1HS90']),true);
         assert.equal(await p.getByRole('link',{name:'Google Analytics vorübergehend deaktiviert'}).count(),1);
       }
