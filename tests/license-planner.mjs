@@ -21,17 +21,17 @@ let update,download,copied;
 const document={getElementById:id=>elements[id],querySelectorAll:()=>modules,addEventListener:(event,fn)=>{if(event==='input')update=fn;},createElement(){return {click(){download=this.download;}}}};
 const window={addEventListener(){}};
 runInNewContext(script,{document,window,URL,Blob,setTimeout,navigator:{clipboard:{writeText:async text=>{copied=text;}}}});
-const preview=()=>elements.preview.textContent;assert.match(html,/href="\/#kontakt">Kontakt zu Modularium öffnen/);
+const preview=()=>elements.preview.textContent,mail=()=>new URL(elements.mail.href);assert.match(html,/href="\/#kontakt">Kontakt zu Modularium öffnen/);
 assert.match(elements.plan.textContent,/Real Estate Studio – individuelle Lizenzanfrage/);
 assert.match(preview(),/Immobilienobjekte: Noch offen/);assert.match(preview(),/Einsatz: Pilot \/ Erstgespräch/);
 assert.doesNotMatch(preview(),/299|Artikel:|Shop-Domains:/);
-assert.match(preview(),/Betreff: Modularium \| Real Estate Studio/);assert.match(preview(),/individuelle White-Label-Lizenz/);assert.doesNotMatch(html,/@gmail\.com|@googlemail\.com|mailto:/);
+assert.match(preview(),/Betreff: Modularium \| Real Estate Studio/);assert.match(preview(),/individuelle White-Label-Lizenz/);assert.equal(mail().protocol,'mailto:');assert.equal(mail().pathname,'modularium.io@gmail.com');assert.match(mail().searchParams.get('subject'),/Real Estate Studio – individuelle Lizenzanfrage/);assert.match(mail().searchParams.get('body'),/individuelle White-Label-Lizenz/);assert.doesNotMatch(html,/@googlemail\.com/);
 elements.objects.value='42';elements.team.value='5';elements.tenants.value='2';elements.branding.value='Eigene Marke und Domain';update();
-assert.match(preview(),/Immobilienobjekte: 42/);assert.match(preview(),/Teammitglieder: 5/);assert.match(preview(),/Mandanten \/ Standorte: 2/);assert.match(preview(),/Eigene Marke und Domain/);
+assert.match(preview(),/Immobilienobjekte: 42/);assert.match(preview(),/Teammitglieder: 5/);assert.match(preview(),/Mandanten \/ Standorte: 2/);assert.match(preview(),/Eigene Marke und Domain/);assert.match(mail().searchParams.get('body'),/Immobilienobjekte: 42/);
 
-for(const value of ['2.5','-1','0','9007199254740992']){elements.objects.value=value;update();assert.equal(elements.result.hidden,true);assert.equal(preview(),'');}
+for(const value of ['2.5','-1','0','9007199254740992']){elements.objects.value=value;update();assert.equal(elements.result.hidden,true);assert.equal(preview(),'');assert.equal(elements.mail.href,undefined);}
 elements.objects.value='42';update();assert.equal(elements.result.hidden,false);
-modules.forEach(m=>m.checked=false);update();assert.equal(elements.result.hidden,true);assert.equal(preview(),'');
+modules.forEach(m=>m.checked=false);update();assert.equal(elements.result.hidden,true);assert.equal(preview(),'');assert.equal(elements.mail.href,undefined);
 modules.find(m=>m.value.startsWith('Room Studio')).checked=true;update();assert.match(preview(),/Room Studio \(projektbezogene Einbettung\)/);assert.equal(elements.result.hidden,false);assert.doesNotMatch(preview(),/299/);
 await elements.copy.onclick();assert.equal(copied,preview());assert.match(elements['copy-status'].textContent,/Anfragetext kopiert/);elements.save.onclick();assert.equal(download,'Modularium-Real-Estate-Lizenzanfrage.txt');
-console.log('PASS: independent real-estate route, existing contact link, price-free inquiry, optional scope, validation, file draft, no email sent; existing Room Studio unchanged.');
+console.log('PASS: independent real-estate route, approved public business address and mail draft, price-free inquiry, optional scope, validation, file draft, no email sent; existing Room Studio unchanged.');

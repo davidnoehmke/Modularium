@@ -64,9 +64,9 @@ button{color:white;background:transparent;border:1px solid #66808d;margin-top:10
 <noscript>Bitte aktivieren Sie JavaScript oder kontaktieren Sie Modularium über das bestehende <a href="/#kontakt">Kontaktangebot</a>.</noscript>
 <div aria-live="polite"><h2 id="plan">Real Estate Studio</h2><p id="reason">Individuelles White-Label-Angebot nach Prüfung Ihrer Anforderungen.</p><div class="row" id="price">Preis nach Aufwandsermittlung</div></div>
 <div id="result" hidden><strong>Vor einer Freigabe klären wir</strong><ul><li>Einrichtung, Lizenzumfang, laufende Kosten und Nutzungsrechte</li><li>Mandanten, Branding, Datenquellen und Schnittstellen</li><li>Technische Abnahme, Support und Datenschutz</li></ul>
-<button type="button" class="action" id="save">Anfrage als Text speichern</button><button type="button" id="copy">Anfragetext kopieren</button><p id="copy-status" role="status"></p><a class="action" href="/#kontakt">Kontakt zu Modularium öffnen</a>
+<a class="action" id="mail">E-Mail-Entwurf an Modularium öffnen</a><button type="button" id="save">Anfrage als Text speichern</button><button type="button" id="copy">Anfragetext kopieren</button><p id="copy-status" role="status"></p><a class="action" href="/#kontakt">Kontakt zu Modularium öffnen</a>
 <details><summary>Anfragetext prüfen</summary><pre id="preview"></pre></details>
-<p>Unverbindlich. Speichern oder kopieren Sie den Anfragetext und senden Sie ihn über den bestehenden Kontakt. Es entsteht keine Bestellung oder Zahlung.</p></div></aside></section>
+<p>Unverbindlich. Öffnen Sie einen E-Mail-Entwurf, kopieren oder speichern Sie den Anfragetext. Sie versenden die Anfrage selbst. Es entsteht keine Bestellung oder Zahlung.</p></div></aside></section>
 <p>Sie möchten weitere White-Label-Module für den Handel? <a href="/lizenzen/">Zum allgemeinen Lizenzplaner</a>.</p></main>
 <footer><span>© Modularium</span><nav><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/agb/">AGB</a></nav></footer>
 <script>
@@ -80,13 +80,16 @@ function update(){
   byId('price').hidden=!valid;
   byId('plan').textContent=valid?'Real Estate Studio – individuelle Lizenzanfrage':'Auswahl ergänzen';
   byId('reason').textContent=valid?'Individuelles B2B-Angebot für Ihr Immobilienunternehmen; Einrichtung und Laufzeit werden separat abgestimmt.':chosen.length?'Bitte geben Sie positive ganze Zahlen ein oder lassen Sie die Angaben offen.':'Bitte wählen Sie mindestens ein Modul.';
-  if(!valid){byId('preview').textContent='';return;}
+  if(!valid){byId('mail').removeAttribute('href');byId('preview').textContent='';return;}
   const optional=el=>el.value?String(el.valueAsNumber):'Noch offen';
   const subject='Modularium | Real Estate Studio – individuelle Lizenzanfrage';
   const body=['Guten Tag,','','bitte prüfen Sie eine individuelle White-Label-Lizenz für Modularium Real Estate Studio.','Module: '+chosen.join(', '),'Immobilienobjekte: '+optional(numbers[0]),'Teammitglieder: '+optional(numbers[1]),'Mandanten / Standorte: '+optional(numbers[2]),'White-Label-Bedarf: '+byId('branding').value,'Einsatz: '+byId('term').value,'Integration: '+byId('integration').value,'Service: '+byId('support').value,'Preisrahmen: Preis nach Aufwandsermittlung','','Bitte nennen Sie Einrichtung und laufende Kosten getrennt sowie Nutzungsrechte, Laufzeit, Kündigungsbedingungen, Datenschutz und Abnahmekriterien.','','Viele Grüße'].join('\r\n');
-  byId('preview').textContent='Betreff: '+subject+'\n\n'+body;
+  // Public business contact explicitly approved by Modularium. Opening a draft never sends it.
+  const recipient='modularium.io@gmail.com';
+  byId('preview').textContent='An: '+recipient+'\nBetreff: '+subject+'\n\n'+body;
+  byId('mail').href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 byId('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([byId('preview').textContent],{type:'text/plain;charset=utf-8'}));link.download='Modularium-Real-Estate-Lizenzanfrage.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);};
-byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(byId('preview').textContent);byId('copy-status').textContent='Anfragetext kopiert. Öffnen Sie jetzt den Kontakt zu Modularium.';}catch{byId('copy-status').textContent='Kopieren nicht verfügbar. Nutzen Sie die Textdatei oder den Anfragetext.';}};
+byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(byId('preview').textContent);byId('copy-status').textContent='Anfragetext kopiert. Sie können ihn jetzt an Modularium senden.';}catch{byId('copy-status').textContent='Kopieren nicht verfügbar. Nutzen Sie die Textdatei oder den Anfragetext.';}};
 document.addEventListener('input',update);window.addEventListener('pageshow',update);update();
 </script></body></html>
