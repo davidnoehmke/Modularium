@@ -14,11 +14,11 @@ for (const file of publicFiles.filter((file) => file.endsWith('.html'))) {
   const html = readFileSync(new URL(file, root), 'utf8').replace(/\r\n?/g, '\n');
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     if (/\bsrc\s*=/i.test(attributes)) {
-      // Only the audited same-origin consent loader and Vercel Speed Insights may be loaded by URL,
+      // Only audited same-origin scripts and Vercel Speed Insights may be loaded by URL,
       // in any quoting style; anything else fails the check.
       const match = attributes.match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i);
       const src = match ? (match[1] ?? match[2] ?? match[3]) : undefined;
-      if (!['/_vercel/speed-insights/script.js', '/analytics-consent.js'].includes(src)) throw new Error('Review external script policy in ' + file);
+      if (!['/_vercel/speed-insights/script.js', '/analytics-consent.js', '/llm-academy/academy.js'].includes(src)) throw new Error('Review external script policy in ' + file);
       continue;
     }
     // Keep embedded SEO structured data unchanged; its hash is harmless in script-src.

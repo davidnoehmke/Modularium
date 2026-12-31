@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {publicFiles} from '../scripts/public-files.mjs';
+const src=readFileSync(new URL('../llm-academy/academy.js',import.meta.url),'utf8');
+test('course snapshot has eight unique valid lessons',()=>{const rows=JSON.parse(src.match(/const bundled=(.*);\n/)[1]);assert.equal(rows.length,8);assert.equal(new Set(rows.map(r=>r.slug)).size,8);assert.equal(rows.reduce((a,r)=>a+r.minutes,0),250);for(const r of rows){assert.notEqual(r.correct,r.incorrect);assert.ok(r.exercise&&r.question&&r.body);}});
+test('allowlisted course assets; no service key',()=>{for(const path of ['llm-academy/index.html','llm-academy/style.css','llm-academy/academy.js'])assert.ok(publicFiles.includes(path));assert.ok(!src.includes('sb_secret_'));assert.ok(!src.includes('service_role'));});
