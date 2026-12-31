@@ -1,0 +1,33 @@
+{
+  "name": "modularium-academy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modularium Academy – Kurse, RAG und Sprachassistent",
+  "scripts": {
+    "dev": "next dev --port 4310",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start --port 4310",
+    "test": "NODE_ENV=production tsx --test tests/*.test.ts",
+    "ingest": "tsx scripts/ingest.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "gray-matter": "^4.0.3",
+    "next": "^16.5.3",
+    "pg": "^8.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3"
+  }
+}

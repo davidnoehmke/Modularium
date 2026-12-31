@@ -7,7 +7,7 @@ const estatePage=readFileSync(new URL('../solutions/real-estate/index.html',impo
 const generic=readFileSync(new URL('../lizenzen/index.html',import.meta.url));
 assert.match(estatePage,/href="\/lizenzen\/real-estate\/">Real-Estate-Lizenz anfragen/);
 assert.match(html,/rel="canonical" href="https:\/\/www.modularium.io\/lizenzen\/real-estate\/"/);
-assert.equal(createHash('sha1').update('blob '+generic.length+'\0').update(generic).digest('hex'),'6bc20222a6a02e51bc85288058c290ddcaef64d9','Room Studio and generic planner byte-identical');
+assert.equal(createHash('sha1').update('blob '+generic.length+'\0').update(generic).digest('hex'),'c460318468feefc39ad4febcf94ed26e2dbccc36','Approved Room Studio tax wording remains independently pinned');
 assert.doesNotMatch(html,/299\s*€|30 Tage testen|LEAF Room Studio/);
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const elements=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(([,id])=>[id,{hidden:false,textContent:'',disabled:false,removeAttribute(k){delete this[k];}}]));
@@ -34,4 +34,4 @@ elements.objects.value='42';update();assert.equal(elements.result.hidden,false);
 modules.forEach(m=>m.checked=false);update();assert.equal(elements.result.hidden,true);assert.equal(preview(),'');assert.equal(elements.mail.href,undefined);
 modules.find(m=>m.value.startsWith('Room Studio')).checked=true;update();assert.match(preview(),/Room Studio \(projektbezogene Einbettung\)/);assert.equal(elements.result.hidden,false);assert.doesNotMatch(preview(),/299/);
 await elements.copy.onclick();assert.equal(copied,preview());assert.match(elements['copy-status'].textContent,/Anfragetext kopiert/);elements.save.onclick();assert.equal(download,'Modularium-Real-Estate-Lizenzanfrage.txt');
-console.log('PASS: independent real-estate route, approved public business address and mail draft, price-free inquiry, optional scope, validation, file draft, no email sent; existing Room Studio unchanged.');
+console.log('PASS: independent real-estate route, approved public business address and mail draft, price-free inquiry, optional scope, validation, file draft, no email sent; existing Room Studio planner pinned after approved tax wording change.');
