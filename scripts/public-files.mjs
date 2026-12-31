@@ -1,5 +1,8 @@
 export const publicFiles = [
   'index.html',
+  'llm-academy/index.html',
+  'llm-academy/style.css',
+  'llm-academy/academy.js',
   'lizenzen/index.html',
   'lizenzen/real-estate/index.html',
   'portal/index.html',
