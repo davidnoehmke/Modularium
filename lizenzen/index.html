@@ -75,7 +75,7 @@ button{color:white;background:transparent;border:1px solid #66808d;margin-top:10
 </div></aside>
 </section>
 <h2>Was umfasst der Pilot?</h2>
-<p>Unternehmen können LEAF Room Studio 30 Tage mit bis zu 20 Artikeln für einmalig 299 € testen. Der Pilot endet automatisch. Für weitere Module, mehrere Shops, spezielle Schnittstellen oder Servicevereinbarungen prüfen wir den Aufwand individuell.</p>
+<p>Unternehmen können LEAF Room Studio 30 Tage mit bis zu 20 Artikeln für einmalig 299 € netto zzgl. gesetzlicher USt. testen. Der Pilot endet automatisch. Für weitere Module, mehrere Shops, spezielle Schnittstellen oder Servicevereinbarungen prüfen wir den Aufwand individuell.</p>
 </main>
 <footer><span>© Modularium</span><nav><a href="https://www.modularium.io/impressum/">Impressum</a><a href="https://www.modularium.io/datenschutz/">Datenschutz</a><a href="https://www.modularium.io/agb/">AGB</a></nav></footer>
 <script>
@@ -103,7 +103,7 @@ function update(){
   if(integration.selectedIndex) reasons.push('spezifische Integration');
   if(support.selectedIndex) reasons.push('individuelle Serviceanforderungen');
   const plan = reasons.length ? 'Enterprise-Anfrage' : 'Room-Studio-Pilot';
-  const price = reasons.length ? 'Preis nach Aufwandsermittlung' : '299 € einmalig · keine USt nach § 19 UStG';
+  const price = reasons.length ? 'Preis nach Aufwandsermittlung' : '299 € netto einmalig · zzgl. gesetzlicher USt.';
   byId('plan').textContent = plan;
   byId('reason').textContent = reasons.length ? 'Individuelle Prüfung für ' + reasons.join(', ') + '.' : '30 Tage mit bis zu 20 Artikeln. Keine automatische Verlängerung.';
   byId('price').textContent = price;
