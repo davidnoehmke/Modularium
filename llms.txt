@@ -1,0 +1,37 @@
+# Modularium
+
+> Modularium ist die Geschäftsbezeichnung des Einzelunternehmens von David Nöhmke in Arnsberg, Deutschland. Modularium entwickelt individuelle B2B-Software für den Mittelstand: Datenintegration, KI-gestützte Automatisierung, White-Label-Produktkonfiguratoren und IT-Betreuung. Die Angebote richten sich an Unternehmen.
+
+Wichtige Fakten:
+
+- Anbieter: David Nöhmke, Einzelunternehmen, Franz-Stock-Str. 14, 59755 Arnsberg, Deutschland
+- Kontakt: siehe https://www.modularium.io/impressum/
+- Arbeitsweise: Analyse von Prozess, Datenquellen und Zielen, danach ein abgegrenztes Pilotprojekt
+- Erstes Festpreisangebot: LEAF Room Studio Pilotlizenz, 299 € netto einmalig zzgl. gesetzlicher USt., 30 Tage, bis zu 20 Artikel, keine automatische Verlängerung, nur für Unternehmen
+- Weitere White-Label-Module (Substrat-Konfigurator, Pflanzenlicht-Finder, Anzuchtkalender) auf individuelles Angebot
+- Data Harmonizer, Document Intelligence und Margin Intelligence sind geplante Produktlinien bzw. projektbezogen umsetzbare Lösungen
+- Keine pauschalen Verfügbarkeitszusagen und keine Zertifizierungen angegeben
+
+## Leistungen
+
+- [White-Label-Konfiguratoren](https://www.modularium.io/solutions/white-label/): Produktberater und Planer unter eigener Marke für Hersteller, Fachhandel und Onlineshops, mit öffentlichen Live-Demos bei LEAFerservice
+- [Data Harmonizer](https://www.modularium.io/software/data-harmonizer/): Produktdaten aus ERP, CSV und Lieferantenkatalogen vereinheitlichen und validieren
+- [Document Intelligence](https://www.modularium.io/software/document-intelligence/): KI-gestützte Extraktion aus Rechnungen, Lieferscheinen und Geschäftsdokumenten mit menschlicher Kontrolle
+- [Margin Intelligence](https://www.modularium.io/software/margin-intelligence/): Deckungsbeiträge, Einkaufspreise und Vertriebskosten in individuellem Reporting
+- [Industrial & Agri Intelligence](https://www.modularium.io/solutions/industrial-agri/): Projektkonzepte für Sensorintegration, Geodaten und Betriebsübersichten
+
+## Unternehmen
+
+- [Über Modularium](https://www.modularium.io/company/)
+- [Startseite](https://www.modularium.io/)
+
+## Rechtliches
+
+- [Impressum](https://www.modularium.io/impressum/)
+- [AGB](https://www.modularium.io/agb/)
+- [Datenschutz](https://www.modularium.io/datenschutz/)
+- [Legal & Trust Center](https://www.modularium.io/rechtliches/)
+
+- [B2B-Lizenzplaner](https://www.modularium.io/lizenzen/): Room-Studio-Pilot oder individuelle Enterprise-Anfrage nach Modulen, Sortiment, Domains und Integration.
+
+- [Real Estate Studio](https://www.modularium.io/solutions/real-estate/): Immobilienverwaltung, Kundenportale, CRM und Besichtigungsanfragen; fiktive Demo und individuelle B2B-Einrichtung.
